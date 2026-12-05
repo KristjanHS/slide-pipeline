@@ -1,0 +1,19 @@
+{
+  "after": "bed-2-01",
+  "cites": [
+    "atom:watering--check-the-soil-first"
+  ],
+  "description": [
+    "The can tips toward the dry corner after a few passes over the damp rows.",
+    "Seeing which corner dried first changed the watering more than any schedule did."
+  ],
+  "id": "bed-2-media",
+  "kind": "media",
+  "notes": [
+    "Before the soil check the can went wherever the calendar said."
+  ],
+  "path": "watering-can.gif",
+  "slot": "bed-2",
+  "still": 0,
+  "title": "The can goes to the dry corner first"
+}

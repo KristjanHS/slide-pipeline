@@ -1,0 +1,6 @@
+.venv/
+dist/
+__pycache__/
+.ruff_cache/
+# pack2 / merge2 / outline freeze output inside a content root
+**/sources/deck-upload/

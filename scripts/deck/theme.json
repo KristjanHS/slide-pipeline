@@ -1,0 +1,156 @@
+{
+  "palette": {
+    "INK": {
+      "hex": "1F2328",
+      "cite": "render.py original"
+    },
+    "WHITE": {
+      "hex": "FFFFFF",
+      "cite": "render.py original"
+    },
+    "RED": {
+      "hex": "B3261E",
+      "cite": "render.py original; reserved: defect"
+    },
+    "GREEN": {
+      "hex": "1B7A3A",
+      "cite": "render.py original; reserved: gate"
+    },
+    "NEUTRAL": {
+      "hex": "44546A",
+      "cite": "render.py original"
+    }
+  },
+  "tint": {
+    "red": {
+      "hex": "FBEAE8",
+      "cite": "render.py original"
+    },
+    "green": {
+      "hex": "E7F4EA",
+      "cite": "render.py original"
+    },
+    "neutral": {
+      "hex": "EEF1F5",
+      "cite": "render.py original"
+    }
+  },
+  "hues": {
+    "teal": {
+      "hex": "0E7C86",
+      "tint": "D9EFF1",
+      "cite": "author's choice"
+    },
+    "amber": {
+      "hex": "B06E00",
+      "tint": "F6E9CE",
+      "cite": "author's choice"
+    },
+    "violet": {
+      "hex": "7A3FB0",
+      "tint": "EDE4F6",
+      "cite": "author's choice"
+    },
+    "blue": {
+      "hex": "1F6FD6",
+      "tint": "DEEAFB",
+      "cite": "author's choice"
+    },
+    "pink": {
+      "hex": "C21C86",
+      "tint": "FADEEF",
+      "cite": "author's choice"
+    },
+    "indigo": {
+      "hex": "3B3E9C",
+      "tint": "E2E3F3",
+      "cite": "author's choice"
+    }
+  },
+  "hue_order": {
+    "order": "teal amber violet blue pink indigo",
+    "cite": "author's choice; cycling order. Stored as a whitespace string, not a JSON array; render.py splits it"
+  },
+  "fonts": {
+    "title": {
+      "name": "Cambria",
+      "cite": "render.py original"
+    },
+    "body": {
+      "name": "Calibri",
+      "cite": "render.py original"
+    },
+    "mono": {
+      "name": "DejaVu Sans Mono",
+      "cite": "build slides: reveal transcript is monospace, never reworded"
+    }
+  },
+  "type": {
+    "T_TITLE": {
+      "pt": 40,
+      "cite": "render.py original"
+    },
+    "T_BODY": {
+      "pt": 28,
+      "cite": "render.py original"
+    },
+    "T_EVID": {
+      "pt": 22,
+      "cite": "render.py original"
+    },
+    "T_DIAG": {
+      "pt": 22,
+      "cite": "render.py original"
+    },
+    "T_DIAG_SMALL": {
+      "pt": 20,
+      "cite": "render.py original"
+    },
+    "T_MONO": {
+      "pt": 14,
+      "cite": "a build slide carries up to 19 cumulative beats in a 5.6in box; 20pt needs 7.9in, wording cannot fix a count"
+    }
+  },
+  "layout": {
+    "SLIDE_W_IN": {
+      "in": 20.0,
+      "cite": "render.py original: 1920 px at 96 px/in"
+    },
+    "M": {
+      "in": 0.8,
+      "cite": "render.py original: outer margin; the title box is SLIDE_W_IN - 2 * M wide"
+    }
+  },
+  "grid": {
+    "GRID_MIN_PT": {
+      "pt": 12,
+      "cite": "readability floor: below it a cell is unreadable"
+    }
+  },
+  "tiers": {
+    "S": {
+      "T_TITLE": {
+        "pt": 40,
+        "cite": "web-slide h2 clamp max 3.3rem = 52.8px = 40pt at 1920px"
+      },
+      "BULLETS_MAX": {
+        "n": 8,
+        "cite": "density table: high density / reading-first, 4-8 bullets"
+      }
+    },
+    "B": {
+      "T_TITLE": {
+        "pt": 44,
+        "cite": "largest tier-B title whose 2-line box (render.py _title_geom) clears CONTENT_Y_MIN 2.4 without shifting content; h1 clamp max was 62pt but a 2-line title at 62 overflowed TITLE_H"
+      },
+      "BULLETS_MAX": {
+        "n": 3,
+        "cite": "density table: low density / speaker-led, 1-3 bullets max, more slides if needed"
+      }
+    }
+  },
+  "default_tier": {
+    "tier": "S",
+    "cite": "S keeps every authored 4-bullet body on one slide, as before tiers"
+  }
+}

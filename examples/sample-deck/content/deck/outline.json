@@ -1,0 +1,201 @@
+{
+  "_comment": "An invented outline for the engine tests: one to six slides per sample slot, each bed-2 section once; cites span every tracked ref kind plus index: and brief:.",
+  "brief_version": 1,
+  "slides": [
+    {
+      "id": "open-01",
+      "slot": "open",
+      "section": null,
+      "kind": "statement",
+      "title": "open slide 1: one claim in the brief's arc",
+      "claim": "claim 1",
+      "key_line": 0,
+      "cites": [
+        "context:storyline",
+        "brief:key_lines[0]"
+      ]
+    },
+    {
+      "id": "open-02",
+      "slot": "open",
+      "section": null,
+      "kind": "text_visual",
+      "title": "open slide 2: one claim in the brief's arc",
+      "claim": "claim 2",
+      "key_line": 1,
+      "cites": [
+        "atom:sowing--a-dated-note-settles-timing",
+        "brief:key_lines[1]"
+      ]
+    },
+    {
+      "id": "open-03",
+      "slot": "open",
+      "section": null,
+      "kind": "quote",
+      "title": "open slide 3: one claim in the brief's arc",
+      "claim": "claim 3",
+      "key_line": 2,
+      "cites": [
+        "topic:soil-checks",
+        "brief:key_lines[2]"
+      ]
+    },
+    {
+      "id": "open-04",
+      "slot": "open",
+      "section": null,
+      "kind": "visual",
+      "title": "open slide 4: one claim in the brief's arc",
+      "claim": "claim 4",
+      "key_line": 0,
+      "cites": [
+        "chapter:01-first-season#What went wrong",
+        "brief:key_lines[0]"
+      ]
+    },
+    {
+      "id": "open-05",
+      "slot": "open",
+      "section": null,
+      "kind": "compare",
+      "title": "open slide 5: one claim in the brief's arc",
+      "claim": "claim 5",
+      "key_line": 1,
+      "cites": [
+        "sidecar:seed-packet-log",
+        "brief:key_lines[1]"
+      ]
+    },
+    {
+      "id": "open-06",
+      "slot": "open",
+      "section": null,
+      "kind": "statement",
+      "title": "open slide 6: one claim in the brief's arc",
+      "claim": "claim 6",
+      "key_line": 2,
+      "cites": [
+        "index:fail-01-first-season",
+        "brief:key_lines[2]"
+      ]
+    },
+    {
+      "id": "bed-1-01",
+      "slot": "bed-1",
+      "section": null,
+      "kind": "text_visual",
+      "title": "bed-1 slide 1: one claim in the brief's arc",
+      "claim": "claim 7",
+      "key_line": 0,
+      "cites": [
+        "atom:watering--check-the-soil-first",
+        "brief:key_lines[0]"
+      ]
+    },
+    {
+      "id": "bed-1-02",
+      "slot": "bed-1",
+      "section": null,
+      "kind": "quote",
+      "title": "bed-1 slide 2: one claim in the brief's arc",
+      "claim": "claim 8",
+      "key_line": 1,
+      "cites": [
+        "chapter:01-first-season",
+        "brief:key_lines[1]"
+      ]
+    },
+    {
+      "id": "bed-1-03",
+      "slot": "bed-1",
+      "section": null,
+      "kind": "visual",
+      "title": "bed-1 slide 3: one claim in the brief's arc",
+      "claim": "claim 9",
+      "key_line": 2,
+      "cites": [
+        "context:storyline",
+        "brief:key_lines[2]"
+      ]
+    },
+    {
+      "id": "bed-1-04",
+      "slot": "bed-1",
+      "section": null,
+      "kind": "compare",
+      "title": "bed-1 slide 4: one claim in the brief's arc",
+      "claim": "claim 10",
+      "key_line": 0,
+      "cites": [
+        "atom:sowing--a-dated-note-settles-timing",
+        "brief:key_lines[0]"
+      ]
+    },
+    {
+      "id": "bed-2-01",
+      "slot": "bed-2",
+      "section": "soil-check",
+      "kind": "statement",
+      "title": "bed-2 slide 1: one claim in the brief's arc",
+      "claim": "claim 11",
+      "key_line": 1,
+      "cites": [
+        "topic:soil-checks",
+        "brief:key_lines[1]"
+      ]
+    },
+    {
+      "id": "bed-2-02",
+      "slot": "bed-2",
+      "section": "rain-log",
+      "kind": "text_visual",
+      "title": "bed-2 slide 2: one claim in the brief's arc",
+      "claim": "claim 12",
+      "key_line": 2,
+      "cites": [
+        "chapter:01-first-season#What went wrong",
+        "brief:key_lines[2]"
+      ]
+    },
+    {
+      "id": "qa-01",
+      "slot": "qa",
+      "section": null,
+      "kind": "quote",
+      "title": "qa slide 1: one claim in the brief's arc",
+      "claim": "claim 13",
+      "key_line": 0,
+      "cites": [
+        "sidecar:seed-packet-log",
+        "brief:key_lines[0]"
+      ]
+    },
+    {
+      "id": "reserve-01",
+      "slot": "reserve",
+      "section": null,
+      "kind": "visual",
+      "title": "reserve slide 1: one claim in the brief's arc",
+      "claim": "claim 14",
+      "key_line": 1,
+      "cites": [
+        "index:fail-01-first-season",
+        "brief:key_lines[1]"
+      ]
+    }
+  ],
+  "dividers": {
+    "open": "divider line open",
+    "bed-1": "divider line bed-1",
+    "bed-2": "divider line bed-2",
+    "qa": "divider line qa",
+    "reserve": "divider line reserve"
+  },
+  "summary": [
+    [
+      "The notebook habit",
+      "one claim closes the talk"
+    ]
+  ]
+}

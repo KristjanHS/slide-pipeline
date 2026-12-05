@@ -1,0 +1,109 @@
+{
+ "tier": "S",
+ "slides": [
+  {
+   "kind": "divider",
+   "id": "q3-opening",
+   "title": "Third quarter at Harbor",
+   "line": "Five counters and one oven line, reviewed once.",
+   "rung": 1,
+   "rung_total": 6
+  },
+  {
+   "kind": "statement",
+   "id": "q3-headline",
+   "label": "The quarter in brief",
+   "text": "Bread held, pastry grew.\n\nMorning sales rose while the late shift stayed flat.",
+   "rung": 2,
+   "rung_total": 6,
+   "notes": ["One sentence carries the slide."]
+  },
+  {
+   "kind": "statement",
+   "id": "q3-sourdough",
+   "date": "2026-07-15",
+   "label": "Why sourdough sold out",
+   "text": "Three changes moved the morning rush forward:",
+   "bullets": [
+    "the first loaves now leave the oven at six instead of seven, so the commuter queue meets a full rack and not an empty shelf",
+    "a second, smaller proving room",
+    "a sign that lists today's bake"
+   ],
+   "closing": "Earlier bread meant fewer misses.",
+   "closing_note": "rye stayed level all quarter",
+   "rung": 2,
+   "rung_total": 6,
+   "notes": ["The lead, the reasons, then the result."]
+  },
+  {
+   "kind": "text_visual",
+   "id": "q3-pastry",
+   "title": "Pastry beside bread",
+   "body": ["Croissants doubled.", "Tarts held steady.", "Scones slipped in August.", "Buns are next quarter."],
+   "visual": {
+    "form": "callout",
+    "params": {"tag": "pastry", "line": "the flaky shelf", "supports": ["butter on time", "a second baker"]}
+   },
+   "rung": 3,
+   "rung_total": 6,
+   "notes": ["Body left, callout right."]
+  },
+  {
+   "kind": "quote",
+   "id": "q3-customer",
+   "quote": {"text": "The rye is worth the walk, every Saturday.", "source": "card Y"},
+   "rung": 3,
+   "rung_total": 6,
+   "notes": ["Read the quote aloud."]
+  },
+  {
+   "kind": "visual",
+   "id": "q3-oven",
+   "title": "The new oven",
+   "caption": "One deck oven replaced two; the back room has space again.",
+   "refrain": "A warm shelf at opening is the whole plan for winter.",
+   "visual": {
+    "form": "callout",
+    "params": {"tag": "oven", "line": "one deck, two", "supports": ["less heat"]}
+   },
+   "rung": 4,
+   "rung_total": 6,
+   "notes": ["Form only."]
+  },
+  {
+   "kind": "compare",
+   "id": "q3-shifts",
+   "title": "Spring and summer",
+   "subtitle": "the two shift patterns side by side",
+   "left": {"head": "spring", "rows": ["two bakers", "late start", "one oven", "rye only", "no pastry"]},
+   "right": {"head": "summer", "rows": ["three", "early"]},
+   "refrain": "Which shift would have baked the bread nobody bought?",
+   "rung": 5,
+   "rung_total": 6,
+   "notes": ["Two columns, five rows at most."]
+  },
+  {
+   "kind": "visual",
+   "id": "q3-flow",
+   "title": "Flour to shelf",
+   "caption": "Mill, proof, verdict; two edges, one labelled.",
+   "visual": {
+    "form": "canvas",
+    "params": {
+     "nodes": [
+      {"id": "a", "label": "Mill", "col": 0, "row": 0},
+      {"id": "b", "label": "Proof", "col": 1, "row": 1, "kind": "ghost"},
+      {"id": "c", "label": "Shelf", "col": 3, "row": 2, "kind": "verdict"}
+     ],
+     "edges": [
+      {"from": "a", "to": "b", "label": "dawn"},
+      {"from": "b", "to": "c", "dashed": true}
+     ]
+    }
+   },
+   "rung": 6,
+   "rung_total": 6,
+   "notes": ["The canvas form, one pass from flour to shelf."]
+  }
+ ]
+}

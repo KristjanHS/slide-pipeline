@@ -1,0 +1,53 @@
+{
+  "RATIO_TARGET": 75,
+  "KEEP_ATOMS": 6,
+  "SLOT_FLOOR": 3,
+  "BEATS": ["setback", "habit", "fix", "turn", "step"],
+  "PACK_CAP_BYTES": 200000,
+  "PACK2_CAP_TOKENS": 200000,
+  "MILLI_B_PER_TOK": 3000,
+  "DATE_SPAN_IDS": ["bed-2-02"],
+  "TIMELINE_STORE": "seasons.json",
+  "SERIES_KEY": "wateringSchedule",
+  "AUDIENCE": "club",
+  "OUTLINE_EXAMPLE": {
+    "id": "bed-1-02",
+    "slot": "bed-1",
+    "section": null,
+    "kind": "compare",
+    "title": "A guess sowed late; a dated note sowed on time",
+    "claim": "the note, not the memory",
+    "key_line": 1,
+    "cites": ["atom:sowing--a-dated-note-settles-timing", "brief:key_lines[1]"]
+  },
+  "SRC_ROOTS": ["sources/notebook"],
+  "CLONES_DIR": "~/src",
+  "MACHINE_NOTE": "^(sample-machine:)",
+  "VISION": "docs/vision.md",
+  "STORYLINE_LEADS": ["**The through-line"],
+  "LESSON_HEADINGS": ["## What went wrong", "## What stuck"],
+  "CHART_ATOMS": {
+    "watering--the-wettest-week-is-not-the-thirstiest": {
+      "store": "sessions.json",
+      "reduce": "reduce_top_decile_overlap",
+      "form": "venn",
+      "relation": "{in_both_top_tenths} of the {top_tenth} days in the top tenth by rain are also in the top tenth by watering -- an overlap of {overlap_share} of each list",
+      "negative": "rain does not rank watering: most of each top tenth lies outside the other"
+    },
+    "sowing--one-bed-sown-step-by-step": {
+      "store": "sowing-replay.json",
+      "reduce": "reduce_replay_steps",
+      "form": "steps_rail",
+      "relation": "{steps} steps, {turns} trips in all; the longest step is {longest_step} at {longest_turns} trips",
+      "negative": "the rail counts trips per step, not hours"
+    },
+    "watering--the-schedule-was-cut-back": {
+      "store": "schedule-history.json",
+      "reduce": "reduce_series_milestones",
+      "form": "ranked_bars",
+      "relation": "{points} measured points: {start}, peaked at {peak}, cut back to {last}",
+      "negative": "not a monotone climb: the cut removed {cut} lines from the peak"
+    }
+  },
+  "BANNED": ["miracle", "foolproof", "never fails", "overnight success"]
+}

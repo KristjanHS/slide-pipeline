@@ -1,0 +1,53 @@
+{
+  "_comment": "An invented content root for the engine tests: a short talk about keeping a garden notebook. Two pinned-last slots (qa, reserve) so the TOC drops the reserve and ends at Q&A.",
+  "talk": {
+    "title": "Notes from a garden notebook",
+    "date": "3 Mar 2030",
+    "room": "Sample hall, room 1",
+    "thesis": "A note written the day it happened beats a memory recalled a season later."
+  },
+  "slots": [
+    {
+      "id": "open",
+      "pin": "first",
+      "title": "Why keep a notebook",
+      "topic": "Introduction",
+      "claim": "The notebook remembered what the gardener forgot.",
+      "summary": "Write it down the day it happens."
+    },
+    {
+      "id": "bed-1",
+      "title": "Seeds, not guesses",
+      "topic": "Sowing",
+      "rung": "noting",
+      "step": "date every sowing",
+      "claim": "A dated sowing note settled every later argument about timing."
+    },
+    {
+      "id": "bed-2",
+      "title": "Water, then look",
+      "topic": "Watering",
+      "rung": "checking",
+      "step": "soil before can",
+      "chip": "topic",
+      "claim": "Checking the soil first stopped the overwatering.",
+      "sections": [
+        {"id": "soil-check", "title": "Checking the soil"},
+        {"id": "rain-log", "title": "Logging the rain"}
+      ]
+    },
+    {
+      "id": "qa",
+      "pin": "last",
+      "title": "Q&A",
+      "topic": "Questions",
+      "claim": "Ask about any bed in the notebook."
+    },
+    {
+      "id": "reserve",
+      "pin": "last",
+      "title": "Reserve",
+      "claim": "Spare notes kept outside the timed talk."
+    }
+  ]
+}

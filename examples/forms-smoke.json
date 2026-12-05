@@ -1,0 +1,293 @@
+{
+  "big_stat": [
+    {
+      "value": "1,902",
+      "caption": "loaves sold in July",
+      "context": [
+        "the best month since opening",
+        "sourdough was half of it"
+      ],
+      "source": "the till roll for the month"
+    },
+    {
+      "value": "?",
+      "caption": "loaves given away",
+      "context": [
+        "the end-of-day shelf goes out",
+        "nobody counts what leaves"
+      ],
+      "source": "the closing checklist"
+    }
+  ],
+  "callout": {
+    "line": "a full shelf at opening sells the day",
+    "tag": "mornings",
+    "supports": [
+      "the commuter queue arrives at seven",
+      "the second rush is far smaller"
+    ]
+  },
+  "ranked_bars": {
+    "header": "three bestselling loaves",
+    "rows": [
+      [
+        "white sourdough",
+        "120"
+      ],
+      [
+        "seeded rye",
+        "75"
+      ],
+      [
+        "spelt tin",
+        "30"
+      ]
+    ],
+    "note": "loaves per week, July"
+  },
+  "steps_rail": {
+    "header": "the morning bake",
+    "steps": [
+      "mix at four",
+      "shape at five",
+      "bake by six"
+    ],
+    "outcome": "a full rack at opening",
+    "outcome_label": "result"
+  },
+  "fan": {
+    "question": "which new loaf?",
+    "container": "the winter menu",
+    "items": [
+      "olive bread",
+      "walnut rye",
+      "potato loaf",
+      "fig and fennel",
+      "brioche"
+    ],
+    "ghost": "not the bagel"
+  },
+  "loop_split": {
+    "left_header": "the waste loop",
+    "loop": [
+      "bake too much",
+      "shelf goes stale",
+      "cut the bake"
+    ],
+    "loop_label": "it swings back every week",
+    "right_header": "the fix",
+    "right_box": "bake to the order book",
+    "right_label": "count once, bake once"
+  },
+  "two_paths": {
+    "source": "the flour order",
+    "top_header": "the order we can trace",
+    "top_chain": [
+      "mill invoice",
+      "delivery note signed at the back door at dawn"
+    ],
+    "top_tag": "every sack is on paper",
+    "bottom_header": "the order that never came",
+    "bottom_box": "promised, not delivered",
+    "bottom_tag": "no sack stands behind it"
+  },
+  "flow_verdict": {
+    "left": [
+      "the menu",
+      "what it promises",
+      "in its own words"
+    ],
+    "right": [
+      "the shelf",
+      "what was baked"
+    ],
+    "arrow_label": "checked against",
+    "verdict": "the shelf decides",
+    "ghost": "the menu does not"
+  },
+  "state_rows": {
+    "header": "a loaf, in order",
+    "states": [
+      "mixed",
+      "proved",
+      "baked",
+      "sold"
+    ],
+    "highlight": "baked",
+    "highlight_note": "this is where it stalls",
+    "footer": "one row holds the delay"
+  },
+  "reframe_map": {
+    "before": "how much did we bake?",
+    "after": "how much did we sell?",
+    "left_header": "kitchen words",
+    "right_header": "counter words",
+    "pairs": [
+      [
+        "batch size",
+        "orders taken"
+      ],
+      [
+        "oven hours",
+        "shelf hours"
+      ],
+      [
+        "dough weight",
+        "loaves sold"
+      ]
+    ]
+  },
+  "comparison_matrix": {
+    "header": "suppliers read against the needs",
+    "options": [
+      "mill A",
+      "mill B",
+      "mill C"
+    ],
+    "rows": [
+      [
+        "price",
+        "strong",
+        "weak",
+        "mixed"
+      ],
+      [
+        "delivery",
+        "weak",
+        "strong",
+        "strong"
+      ],
+      [
+        "organic",
+        "mixed",
+        "mixed",
+        "weak"
+      ]
+    ]
+  },
+  "venn": {
+    "header": "two shops that overlap",
+    "left": "only the harbor shop",
+    "right": "only the market stall",
+    "overlap": "what both of them sell"
+  },
+  "hierarchical_layers": {
+    "header": "a ranked stack",
+    "layers": [
+      "owner",
+      "manager",
+      "head baker",
+      "shift lead",
+      "baker",
+      "apprentice",
+      "porter",
+      "cleaner"
+    ],
+    "direction": "each layer answers to the one above it"
+  },
+  "tree_branching": {
+    "root": "the menu",
+    "branches": [
+      [
+        "bread",
+        "white",
+        "rye",
+        "spelt",
+        "seeded",
+        "tin",
+        "cob",
+        "bloomer",
+        "bap"
+      ],
+      [
+        "pastry",
+        "tart"
+      ],
+      [
+        "cakes",
+        "sponge",
+        "loaf cake"
+      ],
+      [
+        "drinks",
+        "coffee"
+      ],
+      [
+        "savoury",
+        "pasty",
+        "quiche"
+      ],
+      [
+        "seasonal",
+        "stollen"
+      ]
+    ]
+  },
+  "self_locate_ladder": {
+    "question": "How far ahead does your team plan the bake on most days?",
+    "rungs": [
+      "a guess",
+      "a habit",
+      "a list",
+      "a plan",
+      "a forecast",
+      "a schedule"
+    ],
+    "expected": "teams bunch at the first three",
+    "circled": "planning",
+    "moved": "moved into an order book read before the first mix",
+    "climb": "the climb the next three slides walk through"
+  },
+  "looks_like_is": {
+    "subject": "the morning price board",
+    "looks_like": "the till setting every price on its own",
+    "is": "a named price list in the till's settings",
+    "set_by": "the manager picks which list it reads",
+    "scope": "the one control the counter holds at the opening rush"
+  },
+  "timeline": [
+    {
+      "axis": "one date axis",
+      "early": "the earlier opening, a shop and a date long enough to wrap onto a second line",
+      "later": "the later opening, further right on the same axis, in a different street",
+      "before": "the conclusion the two dates support without the newer shop"
+    },
+    {
+      "axis": "one date axis",
+      "lanes": "one lane per oven, three ovens stacked",
+      "estimated": "the earliest oven, drawn lighter",
+      "estimated_note": "the one drawn lighter is estimated: the first oven left no receipt in the files to date it from, so its span is inferred, long enough to wrap onto a second line",
+      "span_rule": "each oven's bar spans only the dates its own paperwork vouches for",
+      "negative": "no output counts, no cost, only the dates each oven's own records can defend"
+    }
+  ],
+  "budget_gauge": [
+    {
+      "bar": "a flour bin fills toward the weekly order cap",
+      "limit": "the weekly order cap",
+      "trigger": "a reorder fires after every delivery",
+      "reads": [
+        "the first line the baker takes from it",
+        "the second line the baker takes from it",
+        "the third line, at the cap the gauge still flags"
+      ]
+    },
+    {
+      "bar": "a flour bin fills toward the weekly order cap",
+      "limit": "?",
+      "trigger": "a reorder fires after every delivery",
+      "reads": [
+        "the first line the baker takes from it",
+        "the second line the baker takes from it",
+        "the third line, at the cap the gauge still flags"
+      ]
+    }
+  ],
+  "session_lines": {
+    "header": "a header that runs long enough to test the wrap across the visual width",
+    "lines": "a count of shifts traced hour by hour, the caption long enough to wrap",
+    "shape": "the shape rule: every series a staircase of ledges and jumps, never a taper, long enough to wrap onto a second line",
+    "axis": "the y-axis read, worded long enough to wrap: loaves on the rack per hour as a share of that shift's own peak",
+    "negative": "the negative the picture must not contradict: nothing in any series declines"
+  }
+}

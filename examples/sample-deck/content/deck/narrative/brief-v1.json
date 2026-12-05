@@ -1,0 +1,95 @@
+{
+  "_comment": "An invented narrative brief for the engine tests: every evidence, failure_ref and counter_evidence id is a row of index.json beside it.",
+  "version": 1,
+  "created": "2030-02-01",
+  "parent": null,
+  "answers_log": [
+    {
+      "q": 1,
+      "options": ["new allotment holders", "seasoned growers"],
+      "chosen": "new allotment holders",
+      "note": "",
+      "assumed": true
+    },
+    {
+      "q": 5,
+      "options": ["A dated note beats a remembered season"],
+      "chosen": "A dated note beats a remembered season",
+      "note": "free text",
+      "assumed": false
+    }
+  ],
+  "audience": {
+    "who": "new allotment holders in their first season",
+    "now": "the garden is remembered, not recorded",
+    "after": "every sowing and watering gets a dated line",
+    "resistance": "a notebook sounds like homework, not gardening"
+  },
+  "audience_outcome": "they start a notebook and date the next sowing",
+  "style": "narration",
+  "enduring_understandings": [
+    "a note made the same day outlasts any memory of it",
+    "the soil, not the calendar, says when to water"
+  ],
+  "big_idea": "A dated note beats a remembered season.",
+  "core_message": "Only the notebook knew when the beans really went in.",
+  "scqa": {
+    "situation": "a new plot, three beds and no records",
+    "complication": "the first season's dates were all guesses",
+    "question": "how do you know what actually happened in the beds?",
+    "answer": "you write it down the day it happens"
+  },
+  "spine": {
+    "once": "there was a gardener with three beds and a good memory",
+    "every_day": "she watered on a schedule and sowed when it felt right",
+    "until_one_day": "the beans came up a week later than she remembered sowing them",
+    "because": [
+      "she started a dated line for every sowing",
+      "the lines showed the soil was wet on half the watering days"
+    ],
+    "finally": "the schedule gave way to a soil check",
+    "ever_since": "every bed has its own page",
+    "moral": "a memory is a guess; a dated note is a record"
+  },
+  "key_lines": [
+    {
+      "message": "The sowing argument ended once the dated page was found.",
+      "evidence": [
+        "sow-date-claim"
+      ],
+      "failure_ref": "fail-01-first-season",
+      "audience_move": "memory is enough -> the date gets written down"
+    },
+    {
+      "message": "Checking the soil first stopped the habit of overwatering.",
+      "evidence": [
+        "soil-first-claim"
+      ],
+      "failure_ref": "wet-week-question",
+      "audience_move": "water on a schedule -> water when the soil asks"
+    },
+    {
+      "message": "The wettest week was never the week the beds needed least.",
+      "evidence": [
+        "wet-week-question",
+        "soil-check-topic"
+      ],
+      "failure_ref": null,
+      "audience_move": "rain decides -> the soil check decides"
+    }
+  ],
+  "sparkline": ["what-is: memory", "what-could-be: notes", "what-is: schedule", "what-could-be: soil checks"],
+  "counter_evidence": ["fail-01-first-season", "wet-week-question"],
+  "interactions": ["show of hands after key line 1", "soil sample passed round after key line 2"],
+  "ending": "Date the next thing you sow, and read it back in a month.",
+  "call_to_action": "buy a notebook before the next sowing",
+  "excluded": ["characters", "surprises"],
+  "success_checklist": {
+    "simple": "one sentence throughline under 15 words",
+    "unexpected": "the wettest week was not the one that needed least water",
+    "concrete": "a bean row sown a week earlier than remembered",
+    "credible": "every key line cites a dated notebook line",
+    "emotional": "the morning the late beans finally came up",
+    "story": "once / every day / until one day / finally"
+  }
+}

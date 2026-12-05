@@ -1,0 +1,43 @@
+{
+  "_comment": "The context the sample outline was validated against: the brief's version; line spans are placeholders.",
+  "brief": "brief-v1.json",
+  "brief_version": 1,
+  "contract_lines": [
+    40,
+    60
+  ],
+  "sections": [
+    {
+      "id": "context:storyline",
+      "heading": "### context:storyline fixture heading",
+      "lines": [
+        10,
+        15
+      ]
+    },
+    {
+      "id": "brief:key_lines[0]",
+      "heading": "### Key line [0] — fixture",
+      "lines": [
+        16,
+        21
+      ]
+    },
+    {
+      "id": "brief:key_lines[1]",
+      "heading": "### Key line [1] — fixture",
+      "lines": [
+        22,
+        27
+      ]
+    },
+    {
+      "id": "brief:key_lines[2]",
+      "heading": "### Key line [2] — fixture",
+      "lines": [
+        28,
+        33
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+The .xsd files in this directory are unmodified schema files of ECMA-376
+(Office Open XML File Formats) and ISO/IEC 29500-4:2016.
+
+Copyright Ecma International and ISO/IEC.
+
+Source and terms:
+https://ecma-international.org/publications-and-standards/standards/ecma-376/
+
+They are not covered by this repository's MIT licence.

@@ -1,0 +1,8 @@
+{
+  "_comment": "Invented: the notebooks a gardener kept, one era per notebook.",
+  "eras": [
+    {"tool": "Pocket diary", "dateLow": "2030-01-05", "dateHigh": "2030-03-20", "logStart": null, "logEnd": null, "gitStart": null, "gitEnd": null, "dateMethod": "estimated"},
+    {"tool": "Shed ledger", "dateLow": "2030-03-21", "dateHigh": "2030-06-30", "logStart": null, "logEnd": null, "gitStart": null, "gitEnd": null, "dateMethod": "measured"},
+    {"tool": "Seed tin cards", "dateLow": "2030-07-01", "dateHigh": "2030-09-15", "logStart": null, "logEnd": null, "gitStart": null, "gitEnd": null, "dateMethod": "measured"}
+  ]
+}

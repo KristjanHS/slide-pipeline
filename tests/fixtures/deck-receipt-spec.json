@@ -1,0 +1,8 @@
+{
+ "slides": [
+  {"kind": "cover", "title": "Receipt fixture", "date": "2026-09-17", "room": "test", "notes": ["One spoken line."]},
+  {"kind": "divider", "title": "one section", "notes": []},
+  {"kind": "atom", "stem": "fixture--callout", "title": "One line to remember", "body": ["a first body line", "a second body line"], "evidence": "[test] tests/fixtures", "evidence_render": "literal", "notes": ["Say this out loud."], "reveals": 1, "illustration": "fixture--callout", "visual": {"kind": "diagram", "form": "callout", "params": {"tag": "the tag", "line": "the one line", "supports": ["a support line"]}}},
+  {"kind": "atom", "stem": "fixture--big-stat", "title": "One number", "body": ["what the number is"], "evidence": "[test] tests/fixtures", "evidence_render": "literal", "notes": ["Say the number."], "reveals": 1, "illustration": null, "visual": {"kind": "diagram", "form": "big_stat", "params": {"value": "7", "caption": "a caption", "context": ["a context line"], "source": "tests/fixtures"}}}
+ ]
+}

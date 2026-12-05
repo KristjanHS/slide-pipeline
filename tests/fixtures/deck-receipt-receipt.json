@@ -1,0 +1,55 @@
+[
+ {
+  "index": 0,
+  "kind": "cover",
+  "stem": null,
+  "form": "cover",
+  "drawn": true,
+  "shapes": 3,
+  "drawer_shapes": 3,
+  "params": [],
+  "illustration": null
+ },
+ {
+  "index": 1,
+  "kind": "divider",
+  "stem": null,
+  "form": "divider",
+  "drawn": true,
+  "shapes": 3,
+  "drawer_shapes": 3,
+  "params": [],
+  "illustration": null
+ },
+ {
+  "index": 2,
+  "kind": "atom",
+  "stem": "fixture--callout",
+  "form": "callout",
+  "drawn": true,
+  "shapes": 7,
+  "drawer_shapes": 3,
+  "params": [
+   "line",
+   "supports",
+   "tag"
+  ],
+  "illustration": "fixture--callout"
+ },
+ {
+  "index": 3,
+  "kind": "atom",
+  "stem": "fixture--big-stat",
+  "form": "big_stat",
+  "drawn": true,
+  "shapes": 8,
+  "drawer_shapes": 4,
+  "params": [
+   "caption",
+   "context",
+   "source",
+   "value"
+  ],
+  "illustration": null
+ }
+]

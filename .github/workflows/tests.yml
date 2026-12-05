@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  make-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Fonts for the fit measurement; soffice + pdftoppm for the proof.py --render tests.
+      - name: Install system packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q fontconfig fonts-crosextra-carlito fonts-crosextra-caladea libreoffice-impress poppler-utils
+      - name: Create .venv
+        run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - name: make sample sample-full test
+        shell: bash
+        run: make sample sample-full test 2>&1 | tee test.log
+      # A skipped test is a false green: fail on unittest's `skipped=N` summary.
+      - name: No skipped tests
+        shell: bash
+        run: |
+          if grep -n 'skipped=' test.log; then
+            echo "::error::tests were skipped"; exit 1
+          fi

@@ -1,0 +1,7 @@
+[
+ {"id": "sow-date-claim", "label": "A dated sowing note settled the timing argument", "kind": "claim", "ref": "atom:sowing--a-dated-note-settles-timing"},
+ {"id": "soil-first-claim", "label": "Checking the soil first ended the overwatering", "kind": "claim", "ref": "atom:watering--check-the-soil-first"},
+ {"id": "wet-week-question", "label": "Does a wet week mean less watering?", "kind": "question", "ref": "atom:watering--the-wettest-week-is-not-the-thirstiest"},
+ {"id": "soil-check-topic", "label": "How a soil check works", "kind": "topic", "ref": "topic:soil-checks"},
+ {"id": "fail-01-first-season", "label": "What went wrong in the first season", "kind": "answer", "ref": "chapter:01-first-season#What went wrong"}
+]

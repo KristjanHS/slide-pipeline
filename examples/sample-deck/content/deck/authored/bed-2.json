@@ -1,0 +1,10 @@
+{
+  "watering--the-wettest-week-is-not-the-thirstiest": {
+    "kind": "atom",
+    "body": ["Two logs, two rankings", "Few days top both lists"],
+    "visual": {
+      "form": "venn",
+      "params": {"left": "Rain", "right": "Watering", "overlap": "few"}
+    }
+  }
+}

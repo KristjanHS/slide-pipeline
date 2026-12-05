@@ -1,0 +1,8 @@
+{
+  "_comment": "An invented ladder for the engine tests: three habits a gardener climbs, in order.",
+  "rungs": [
+    {"rung": "remembering", "order": 1, "from": "2030-01", "unit": "a memory", "here_if": "you recall last spring from memory alone", "next_move": "write the date down the day it happens"},
+    {"rung": "noting", "order": 2, "from": "2030-02", "unit": "a note", "here_if": "a dated line exists for every sowing", "next_move": "check the note before the next sowing"},
+    {"rung": "checking", "order": 3, "from": "2030-03", "unit": "a habit", "here_if": "the soil is checked before every watering", "next_move": "teach the habit to whoever waters next"}
+  ]
+}
