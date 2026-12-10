@@ -64,6 +64,14 @@ A content root is laid out like `examples/sample-deck/`:
 you run the scripts under `scripts/deck/` and `scripts/deck2/` directly, they read every content
 path relative to `SLIDE_CONTENT_ROOT`, or to the current directory when it is unset.
 
+## Limitations
+
+- No model call is included. Packs are pasted into a model by hand and the reply is filed back
+  with `merge2.py`.
+- Without filed slide JSON, every content slide renders as a `todo` placeholder.
+- Set up and run on Debian or Ubuntu only. It needs the Carlito and Caladea fonts, and
+  `make render` and `make test` need LibreOffice.
+
 ## License
 
 MIT, see `LICENSE`.
