@@ -21,6 +21,7 @@ import narrative  # noqa: E402
 import outline  # noqa: E402
 import pack2  # noqa: E402
 import packs  # noqa: E402
+import spec2  # noqa: E402
 
 BRIEF = content_root.ROOT / "content/deck/narrative/brief-v1.json"
 
@@ -230,7 +231,18 @@ class Pack2(unittest.TestCase):
         self.assertIn("- note: spoken", block)
         self.assertTrue(block[3].endswith("· rung: `asking` · visual: none"), block[3])
         self.assertNotIn("asking--a1 prose: the gate runs.", self.md)
-        self.assertNotIn("asking--a1 measured [2026-01-02]", self.md)
+        self.assertIn("> asking--a1 measured [2026-01-02]", block)
+
+    def test_every_sample_atom_evidence_line_is_in_the_pack(self):
+        stems = sorted(p.stem for p in pack2.ATOMS_DIR.glob("*.md"))
+        self.assertTrue(stems)
+        corpus = [{**parsed()[0], "atoms": [pack2.load_atom(s) for s in stems]}]
+        md, _ = pack2.build(corpus, json.loads(BRIEF.read_text()), BRIEF.name)
+        for stem in stems:
+            text = (pack2.ATOMS_DIR / f"{stem}.md").read_text(encoding="utf-8")
+            line = spec2.evidence(text)
+            self.assertTrue(line, stem)
+            self.assertIn(f"> {line}", md.splitlines(), stem)
 
     def test_index_lists_every_row_outside_any_span(self):
         rows = pack2.refs.load_index()
@@ -296,6 +308,60 @@ class Pack2(unittest.TestCase):
         for k in outline.KINDS:
             self.assertIn(f"`{k}`", self.md)
         self.assertEqual(len(outline.KINDS), 5)
+
+    def contract_entries(self):
+        """One entry per kind in the shape the contract documents, on one sample atom."""
+        atom_id = "atom:watering--check-the-soil-first"
+        canvas = {
+            "nodes": [
+                {"id": "a", "label": "Soil", "col": 0, "row": 0, "kind": "box"},
+                {"id": "b", "label": "Can", "col": 1, "row": 0, "kind": "box"},
+            ],
+            "edges": [{"from": "a", "to": "b"}],
+        }
+        visual = {"form": "canvas", "params": canvas}
+        body = ["The soil decides when to water."]
+        text = "Soil still damp at the knuckle, skipped the watering."
+        fields = {
+            "statement": {"label": "Soil first", "text": body[0]},
+            "text_visual": {"body": body, "visual": visual},
+            "quote": {"quote": {"text": text, "source": "the notebook"}},
+            "visual": {"visual": visual, "caption": "The soil comes before the can."},
+            "compare": {
+                "left": {"head": "Calendar", "rows": ["A fixed day"]},
+                "right": {"head": "Soil", "rows": ["A finger in the bed"]},
+            },
+        }
+        return {
+            k: {"id": "x", "kind": k, "cites": [atom_id], "notes": ["Say it."], **f}
+            for k, f in fields.items()
+        }
+
+    def audit(self, entry):
+        rows = {r["id"]: r for r in pack2.refs.load_index()}
+        doc = {"slides": [{"id": "x", "kind": entry["kind"], "cites": entry["cites"]}]}
+        bad = spec2.refusals(doc, {"x": entry}, rows, 1)
+        return bad + spec2.audit_slide(
+            entry, lambda c: spec2.source(c, {}, [], {}, rows), rows
+        )
+
+    def test_documented_entry_per_kind_passes_the_audit(self):
+        entries = self.contract_entries()
+        self.assertEqual(set(entries), set(outline.KINDS))
+        contract = self.lines[self.ctx["contract_lines"][0] :]
+        for kind, entry in entries.items():
+            line = next(x for x in contract if x.startswith(f"- `{kind}`:"))
+            for field in set(entry) - {"id", "kind", "cites", "notes"}:
+                self.assertRegex(line, rf"`{field}\b", kind)
+            self.assertEqual(self.audit(entry), [], kind)
+        quote = next(x for x in contract if x.startswith("- `quote`:"))
+        self.assertIn("`quote {text, source}`", quote)
+
+    def test_top_level_quote_text_is_refused(self):
+        entry = self.contract_entries()["quote"]
+        flat = {**entry, **entry.pop("quote")}
+        del flat["quote"]
+        self.assertIn("quote not verbatim", " ".join(self.audit(flat)))
 
     def test_two_runs_byte_identical(self):
         with tempfile.TemporaryDirectory() as d:

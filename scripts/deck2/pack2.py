@@ -45,7 +45,7 @@ PACK2_HEADER = """# Pack `deck2` — pass 1, the outline of the whole deck
 Return ONE outline JSON under `## The v2 contract` (the last section): `brief_version`,
 `slides[]`, `dividers` and `summary`. The `## Brief` below is the ruled narrative —
 every slide serves one of its key lines. This pack is a map, not the material: atoms are
-teasers and the `## Index` lists hints whose refs point at the rich content. Follow the refs
+teasers plus their quotable `evidence` line, and the `## Index` lists hints whose refs point at the rich content. Follow the refs
 and grep onward, then cite what you drew on. No slide is an atom: a slide claims one thing in
 the brief's arc and cites what carries it, so a pass-1 entry never mirrors one `## ` atom
 block. The contract at the end is not a source — never cite it, never quote it.
@@ -187,8 +187,8 @@ def render_brief(brief: dict, label: str, index: list | None = None) -> list[str
 
 
 def render_teasers(atoms: list, index: list) -> list[str]:
-    """One `##` block per atom — title, one meta line, question, notes and the index ids whose
-    ref is that atom; never the prose, the evidence line or a visual description."""
+    """One `##` block per atom — title, one meta line, question, notes, the index ids whose ref is
+    that atom and its Evidence line as a blockquote; never the prose or a visual description."""
     parts: list[str] = []
     for a in atoms:
         fm = a["frontmatter"]
@@ -209,6 +209,9 @@ def render_teasers(atoms: list, index: list) -> list[str]:
             f"- question: {fm['question']}",
             *[f"- note: {n}" for n in fm.get("notes") or []],
             *([f"- index: {', '.join(f'`{i}`' for i in ids)}"] if ids else []),
+            "- evidence, the only text a `quote` slide may quote:",
+            "",
+            f"> {a['evidence']}",
             "",
             "---",
             "",
@@ -288,21 +291,28 @@ def render_contract() -> list[str]:
         "",
         "### Slide entry per kind",
         "",
-        f"`kind` is one of {', '.join(f'`{k}`' for k in outline.KINDS)}. Pass 2 fills each entry:",
+        f"`kind` is one of {', '.join(f'`{k}`' for k in outline.KINDS)}. Pass 2 returns"
+        ' `{"slides": [{"id", "kind", "cites", "notes", …fields of the kind}]}`: one entry per outline slide,'
+        " `id` and `kind` unchanged, the title taken from the outline. Fields per kind:",
         "",
         f"- `statement`: `label`, {kinds.LABEL_WORDS[0]}-{kinds.LABEL_WORDS[1]} words naming the topic, drawn as the title,"
         f" + `text`, the lead: one or {kinds.STATEMENT_PARAS} paragraphs (a blank line between), each ≤ {kinds.STATEMENT_PARA_MAX} characters;"
         f" a point that runs longer becomes optional `bullets[]` (non-empty strings, each ≤ {kinds.STATEMENT_PARA_MAX} characters)"
         f" drawn as a list under the lead, then an optional `closing` line (≤ {kinds.STATEMENT_PARA_MAX} characters)",
         f"- `text_visual`: `body[]` ≤ {kinds.BODY_MAX} lines, each a full sentence, + `visual {{form, params}}`",
-        "- `quote`: `text` verbatim from a cited ref + `source`",
+        "- `quote`: `quote {text, source}`, `text` copied word for word from the `## Evidence` block of an atom"
+        " the slide cites (the `>` line under that atom above); so a quote slide cites an `atom:<stem>`,"
+        " already in the outline",
         "- `visual`: `visual {form, params}` + `caption`",
         f"- `compare`: `left {{head, rows[]}}` + `right {{head, rows[]}}`, ≤ {kinds.ROWS_MAX} rows per column",
         "- every kind: `notes[]` ≥ 1 and `cites[]` equal to or extending the outline entry's",
+        "- every number, date and month name in a slide's text, title and notes included, digits or words,"
+        " occurs in a section the slide cites; never use"
+        f" {', '.join(f'`{w}`' for w in content_root.policy('BANNED'))}",
         "",
         "### Canvas",
         "",
-        f'`visual.form == "canvas"`: `nodes: [{{id, label, col, row, kind}}]`, ≤ {canvas.NODES_MAX} nodes,'
+        f'`visual.form == "canvas"`: `visual.params` holds both lists, never `visual` itself: `nodes: [{{id, label, col, row, kind}}]`, ≤ {canvas.NODES_MAX} nodes,'
         f" `col` 0–{canvas.COLS - 1}, `row` 0–{canvas.ROWS - 1}, `kind` one of"
         f" {', '.join(f'`{k}`' for k in canvas.NODE_KINDS)}; `edges: [{{from, to, label?, dashed?}}]`"
         " between named nodes, no self-edge.",
