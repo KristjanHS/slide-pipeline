@@ -1,0 +1,74 @@
+{
+  "caption": "A season later, only the written day can still be checked.",
+  "cites": [
+    "context:storyline",
+    "brief:key_lines[2]"
+  ],
+  "id": "bed-1-03",
+  "kind": "visual",
+  "notes": [
+    "Follow the lower path: it is the only path that ends in something you can read."
+  ],
+  "visual": {
+    "form": "canvas",
+    "params": {
+      "edges": [
+        {
+          "dashed": true,
+          "from": "day",
+          "to": "memory"
+        },
+        {
+          "from": "day",
+          "to": "note"
+        },
+        {
+          "dashed": true,
+          "from": "memory",
+          "to": "guess"
+        },
+        {
+          "from": "note",
+          "to": "record"
+        }
+      ],
+      "nodes": [
+        {
+          "col": 0,
+          "id": "day",
+          "kind": "box",
+          "label": "Sowing day",
+          "row": 1
+        },
+        {
+          "col": 1,
+          "id": "memory",
+          "kind": "ghost",
+          "label": "Kept in memory",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "id": "note",
+          "kind": "box",
+          "label": "Written down",
+          "row": 2
+        },
+        {
+          "col": 3,
+          "id": "guess",
+          "kind": "ghost",
+          "label": "A guess",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "id": "record",
+          "kind": "verdict",
+          "label": "A record",
+          "row": 2
+        }
+      ]
+    }
+  }
+}

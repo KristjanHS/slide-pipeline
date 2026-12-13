@@ -1,5 +1,5 @@
 {
-  "_comment": "An invented outline for the engine tests: one to six slides per sample slot, each bed-2 section once; cites span every tracked ref kind plus index: and brief:.",
+  "_comment": "An invented outline for the garden notebook talk: one to six slides per sample slot, each bed-2 section once; cites span every tracked ref kind plus index: and brief:. The slides filed against it are in slides/.",
   "brief_version": 1,
   "slides": [
     {
@@ -7,8 +7,8 @@
       "slot": "open",
       "section": null,
       "kind": "statement",
-      "title": "open slide 1: one claim in the brief's arc",
-      "claim": "claim 1",
+      "title": "Why the garden needs a notebook",
+      "claim": "a note made the same day outlasts any memory of it",
       "key_line": 0,
       "cites": [
         "context:storyline",
@@ -20,8 +20,8 @@
       "slot": "open",
       "section": null,
       "kind": "text_visual",
-      "title": "open slide 2: one claim in the brief's arc",
-      "claim": "claim 2",
+      "title": "Write the date down, check the soil",
+      "claim": "both habits swap a guess for something you can look at",
       "key_line": 1,
       "cites": [
         "atom:sowing--a-dated-note-settles-timing",
@@ -33,10 +33,11 @@
       "slot": "open",
       "section": null,
       "kind": "quote",
-      "title": "open slide 3: one claim in the brief's arc",
-      "claim": "claim 3",
+      "title": "The rain did not settle the watering",
+      "claim": "a wet day was followed by a watering day",
       "key_line": 2,
       "cites": [
+        "atom:watering--the-wettest-week-is-not-the-thirstiest",
         "topic:soil-checks",
         "brief:key_lines[2]"
       ]
@@ -46,8 +47,8 @@
       "slot": "open",
       "section": null,
       "kind": "visual",
-      "title": "open slide 4: one claim in the brief's arc",
-      "claim": "claim 4",
+      "title": "How a date goes missing",
+      "claim": "nobody wrote the date down, so memory filled the gap",
       "key_line": 0,
       "cites": [
         "chapter:01-first-season#What went wrong",
@@ -59,8 +60,8 @@
       "slot": "open",
       "section": null,
       "kind": "compare",
-      "title": "open slide 5: one claim in the brief's arc",
-      "claim": "claim 5",
+      "title": "A packet line answers the questions",
+      "claim": "each packet line holds the bed, the date and the seed count",
       "key_line": 1,
       "cites": [
         "sidecar:seed-packet-log",
@@ -72,8 +73,8 @@
       "slot": "open",
       "section": null,
       "kind": "statement",
-      "title": "open slide 6: one claim in the brief's arc",
-      "claim": "claim 6",
+      "title": "What the missing date cost",
+      "claim": "without a date nobody could say when the beans went in",
       "key_line": 2,
       "cites": [
         "index:fail-01-first-season",
@@ -85,8 +86,8 @@
       "slot": "bed-1",
       "section": null,
       "kind": "text_visual",
-      "title": "bed-1 slide 1: one claim in the brief's arc",
-      "claim": "claim 7",
+      "title": "Log the soil the way you log the seeds",
+      "claim": "a dated line works for water as well as for sowing",
       "key_line": 0,
       "cites": [
         "atom:watering--check-the-soil-first",
@@ -98,10 +99,11 @@
       "slot": "bed-1",
       "section": null,
       "kind": "quote",
-      "title": "bed-1 slide 2: one claim in the brief's arc",
-      "claim": "claim 8",
+      "title": "The line that ended the argument",
+      "claim": "the dated page recorded the bed and the soil",
       "key_line": 1,
       "cites": [
+        "atom:sowing--a-dated-note-settles-timing",
         "chapter:01-first-season",
         "brief:key_lines[1]"
       ]
@@ -111,8 +113,8 @@
       "slot": "bed-1",
       "section": null,
       "kind": "visual",
-      "title": "bed-1 slide 3: one claim in the brief's arc",
-      "claim": "claim 9",
+      "title": "The same day, with and without a note",
+      "claim": "only the written day can still be checked a season later",
       "key_line": 2,
       "cites": [
         "context:storyline",
@@ -124,8 +126,8 @@
       "slot": "bed-1",
       "section": null,
       "kind": "compare",
-      "title": "bed-1 slide 4: one claim in the brief's arc",
-      "claim": "claim 10",
+      "title": "What memory said, what the page said",
+      "claim": "the page corrected the memory",
       "key_line": 0,
       "cites": [
         "atom:sowing--a-dated-note-settles-timing",
@@ -137,8 +139,8 @@
       "slot": "bed-2",
       "section": "soil-check",
       "kind": "statement",
-      "title": "bed-2 slide 1: one claim in the brief's arc",
-      "claim": "claim 11",
+      "title": "Check the soil before the can",
+      "claim": "the soil, not the calendar, says when to water",
       "key_line": 1,
       "cites": [
         "topic:soil-checks",
@@ -150,8 +152,8 @@
       "slot": "bed-2",
       "section": "rain-log",
       "kind": "text_visual",
-      "title": "bed-2 slide 2: one claim in the brief's arc",
-      "claim": "claim 12",
+      "title": "Rain does not rank the watering",
+      "claim": "the rainiest days and the most watered days are different lists",
       "key_line": 2,
       "cites": [
         "chapter:01-first-season#What went wrong",
@@ -163,10 +165,11 @@
       "slot": "qa",
       "section": null,
       "kind": "quote",
-      "title": "qa slide 1: one claim in the brief's arc",
-      "claim": "claim 13",
+      "title": "Which bed would you ask about?",
+      "claim": "a short dated line is enough to answer a question",
       "key_line": 0,
       "cites": [
+        "atom:watering--check-the-soil-first",
         "sidecar:seed-packet-log",
         "brief:key_lines[0]"
       ]
@@ -176,8 +179,8 @@
       "slot": "reserve",
       "section": null,
       "kind": "visual",
-      "title": "reserve slide 1: one claim in the brief's arc",
-      "claim": "claim 14",
+      "title": "The calendar against the soil",
+      "claim": "the soil check replaced the fixed schedule",
       "key_line": 1,
       "cites": [
         "index:fail-01-first-season",
@@ -186,16 +189,28 @@
     }
   ],
   "dividers": {
-    "open": "divider line open",
-    "bed-1": "divider line bed-1",
-    "bed-2": "divider line bed-2",
-    "qa": "divider line qa",
-    "reserve": "divider line reserve"
+    "open": "What the gardener forgot, the page kept.",
+    "bed-1": "Date every sowing.",
+    "bed-2": "The soil comes before the can.",
+    "qa": "Bring a bed, a date or a doubt.",
+    "reserve": "Spare notes, if there is time."
   },
   "summary": [
     [
+      "Introduction · Why keep a notebook",
+      "Write it down the day it happens."
+    ],
+    [
+      "Sowing · Seeds, not guesses",
+      "A dated page ends the argument about timing."
+    ],
+    [
+      "Watering · Water, then look",
+      "The soil check replaces the fixed schedule."
+    ],
+    [
       "The notebook habit",
-      "one claim closes the talk"
+      "Date the next thing you sow, and read it back in a month."
     ]
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "cites": [
+    "context:storyline",
+    "brief:key_lines[0]"
+  ],
+  "id": "open-01",
+  "kind": "statement",
+  "label": "Why keep notes",
+  "notes": [
+    "Ask the room who remembers when last spring's beans went in."
+  ],
+  "text": "A note written the day it happened beats a memory recalled a season later."
+}

@@ -1,0 +1,14 @@
+{
+  "cites": [
+    "index:fail-01-first-season",
+    "brief:key_lines[2]"
+  ],
+  "closing": "The rest of the talk is about closing that gap.",
+  "id": "open-06",
+  "kind": "statement",
+  "label": "What went wrong",
+  "notes": [
+    "This is the failure the notebook answers."
+  ],
+  "text": "Nobody wrote the sowing date down, so nobody could say when the beans went in."
+}

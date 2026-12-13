@@ -1,6 +1,7 @@
 """catalog.build yields exactly one slide per atom; no authored visual -> a quote
 slide carrying the atom's Evidence block verbatim."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -77,6 +78,13 @@ class CatalogMain(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp)
         root = tmp / "root"
         shutil.copytree(ROOT / "examples/sample-deck", root)
+        # the sample cites every atom: drop one atom's cites so "in deck" has a "no" row
+        deck = root / "content/deck"
+        for p in (deck / "outline.json", *sorted((deck / "slides").glob("*.json"))):
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            for s in doc.get("slides", [doc]):
+                s["cites"] = [c for c in s["cites"] if "the-wettest-week" not in c]
+            p.write_text(json.dumps(doc), encoding="utf-8")
         env = {**os.environ, "SLIDE_CONTENT_ROOT": str(root)}
         py, sd = sys.executable, ROOT / "scripts"
         bundle = subprocess.run(

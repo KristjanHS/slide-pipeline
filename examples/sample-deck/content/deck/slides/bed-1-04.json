@@ -1,0 +1,27 @@
+{
+  "cites": [
+    "atom:sowing--a-dated-note-settles-timing",
+    "brief:key_lines[0]"
+  ],
+  "id": "bed-1-04",
+  "kind": "compare",
+  "left": {
+    "head": "Memory",
+    "rows": [
+      "The beans went in a week late",
+      "Nothing to check it against",
+      "The argument goes on"
+    ]
+  },
+  "notes": [
+    "Read the rows across: each answer sits beside the memory it corrects."
+  ],
+  "right": {
+    "head": "The dated page",
+    "rows": [
+      "The page said otherwise",
+      "East bed, soil cold but dry",
+      "The argument ends"
+    ]
+  }
+}

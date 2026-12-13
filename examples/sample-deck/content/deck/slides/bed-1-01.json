@@ -1,0 +1,27 @@
+{
+  "body": [
+    "The sowing argument ended once the dated page was found.",
+    "Watering on a fixed day drowned the seedlings in a wet spell.",
+    "A dated soil note makes the next watering a decision, not a habit."
+  ],
+  "cites": [
+    "atom:watering--check-the-soil-first",
+    "brief:key_lines[0]"
+  ],
+  "id": "bed-1-01",
+  "kind": "text_visual",
+  "notes": [
+    "The same notebook page has room for the sowing and the soil."
+  ],
+  "visual": {
+    "form": "callout",
+    "params": {
+      "line": "no date, no answer",
+      "supports": [
+        "write it the same day",
+        "note the bed and the soil"
+      ],
+      "tag": "the rule"
+    }
+  }
+}

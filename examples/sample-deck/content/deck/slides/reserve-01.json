@@ -1,0 +1,28 @@
+{
+  "caption": "Checking the soil first stopped the habit of overwatering.",
+  "cites": [
+    "index:fail-01-first-season",
+    "brief:key_lines[1]"
+  ],
+  "id": "reserve-01",
+  "kind": "visual",
+  "notes": [
+    "Use this if somebody asks why the schedule went away."
+  ],
+  "visual": {
+    "form": "flow_verdict",
+    "params": {
+      "arrow_label": "checked against",
+      "ghost": "the calendar does not",
+      "left": [
+        "the calendar",
+        "water on a fixed day"
+      ],
+      "right": [
+        "the soil",
+        "a finger in the bed"
+      ],
+      "verdict": "the soil decides"
+    }
+  }
+}

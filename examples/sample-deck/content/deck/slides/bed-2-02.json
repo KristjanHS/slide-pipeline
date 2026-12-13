@@ -1,0 +1,26 @@
+{
+  "body": [
+    "The rain log and the watering log ranked the weeks differently.",
+    "The wettest week was never the week the beds needed least.",
+    "Rain is a hint. The soil check is the answer."
+  ],
+  "cites": [
+    "chapter:01-first-season#What went wrong",
+    "brief:key_lines[2]",
+    "atom:watering--the-wettest-week-is-not-the-thirstiest"
+  ],
+  "id": "bed-2-02",
+  "kind": "text_visual",
+  "notes": [
+    "Rain on the bed and water at the root are different things."
+  ],
+  "visual": {
+    "form": "venn",
+    "params": {
+      "header": "the top days in each log",
+      "left": "rainiest days",
+      "overlap": "days on both lists",
+      "right": "most watered days"
+    }
+  }
+}

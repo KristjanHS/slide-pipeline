@@ -1,0 +1,16 @@
+{
+  "cites": [
+    "atom:watering--check-the-soil-first",
+    "sidecar:seed-packet-log",
+    "brief:key_lines[0]"
+  ],
+  "id": "qa-01",
+  "kind": "quote",
+  "notes": [
+    "Leave this line up while questions come in."
+  ],
+  "quote": {
+    "source": "the garden notebook, summer pages",
+    "text": "Soil still damp at the knuckle, skipped the watering."
+  }
+}

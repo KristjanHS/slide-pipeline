@@ -1,0 +1,35 @@
+{
+  "body": [
+    "Memory put the bean sowing a week late.",
+    "The notebook page said otherwise.",
+    "Checking the soil first stopped the habit of overwatering."
+  ],
+  "cites": [
+    "atom:sowing--a-dated-note-settles-timing",
+    "brief:key_lines[1]"
+  ],
+  "id": "open-02",
+  "kind": "text_visual",
+  "notes": [
+    "The talk follows these habits, the sowing date and then the soil check."
+  ],
+  "visual": {
+    "form": "reframe_map",
+    "params": {
+      "after": "What can I look at?",
+      "before": "What do I remember?",
+      "left_header": "guesses",
+      "pairs": [
+        [
+          "memory of the sowing",
+          "a dated page"
+        ],
+        [
+          "a fixed watering day",
+          "a finger in the soil"
+        ]
+      ],
+      "right_header": "records"
+    }
+  }
+}

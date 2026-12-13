@@ -1,0 +1,18 @@
+{
+  "bullets": [
+    "Dry at the tip means water.",
+    "Damp means wait a day and check again."
+  ],
+  "cites": [
+    "topic:soil-checks",
+    "brief:key_lines[1]"
+  ],
+  "closing": "The soil decides, not the calendar.",
+  "id": "bed-2-01",
+  "kind": "statement",
+  "label": "Soil before can",
+  "notes": [
+    "Pass the soil sample round while this slide is up."
+  ],
+  "text": "Push a finger two knuckles deep before watering."
+}

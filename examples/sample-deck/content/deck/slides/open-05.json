@@ -1,0 +1,27 @@
+{
+  "cites": [
+    "sidecar:seed-packet-log",
+    "brief:key_lines[1]"
+  ],
+  "id": "open-05",
+  "kind": "compare",
+  "left": {
+    "head": "Without the line",
+    "rows": [
+      "Which bed was it?",
+      "When was it sown?",
+      "How many seeds went in?"
+    ]
+  },
+  "notes": [
+    "Every packet opened gets a line in the log."
+  ],
+  "right": {
+    "head": "With the line",
+    "rows": [
+      "The bed is on the line",
+      "The date is on the line",
+      "The seed count is on the line"
+    ]
+  }
+}
