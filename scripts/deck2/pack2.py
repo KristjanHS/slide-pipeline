@@ -239,7 +239,7 @@ def render_contract() -> list[str]:
         "",
         "### Outline schema",
         "",
-        "Top level: `{brief_version, slides[], dividers{slot: line}, summary[[title, claim], …]}` (≥ 1 summary row);"
+        "Top level: `{brief_version, slides[], dividers{slot: line}, summary[[title, claim], …]}` (≥ 1 summary row); `dividers` has exactly one line per slot of the table below;"
         " a row for a slot is titled `<topic> · <title>` from deck.json, one of "
         + ", ".join(f"`{build_spec.summary_title(s)}`" for s in deck.values())
         + " (the build re-derives it); a closing row naming no slot carries no ` · `;"
