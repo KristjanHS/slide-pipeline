@@ -1,6 +1,7 @@
 # slide-pipeline
 
 Builds PowerPoint decks from a directory of Markdown and JSON content.
+A deck rendered with it: [Agents do the typing; I decide how it is checked](https://github.com/KristjanHS/talks/tree/main/agentic-delivery-meetup).
 
 The pipeline:
 
