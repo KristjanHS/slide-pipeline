@@ -3,7 +3,7 @@ VENVPY := .venv/bin/python
 SAMPLE_ROOT := examples/sample-deck
 FULL := dist/sample-full
 
-.PHONY: sample pack sample-full forms forms-smoke render test
+.PHONY: sample pack sample-full forms forms-smoke render proof test
 
 sample:
 	@mkdir -p dist
@@ -40,6 +40,13 @@ forms-smoke:
 
 render: sample
 	$(VENVPY) scripts/deck/proof.py --render dist/sample.pptx dist/sample-render
+
+# --strict: without it render-fit and overlap findings print but exit 0.
+proof: sample sample-full
+	$(VENVPY) scripts/deck/proof.py --render dist/sample.pptx dist/proof
+	$(VENVPY) scripts/deck/proof.py dist/sample.pptx --pdf dist/proof/sample.pdf --strict
+	$(VENVPY) scripts/deck/proof.py --render $(FULL)/sample-full.pptx dist/proof-full
+	$(VENVPY) scripts/deck/proof.py $(FULL)/sample-full.pptx --pdf dist/proof-full/sample-full.pdf --strict
 
 # content_root binds SLIDE_CONTENT_ROOT at first import, so it is set for the whole run.
 test: export SLIDE_CONTENT_ROOT := $(CURDIR)/$(SAMPLE_ROOT)

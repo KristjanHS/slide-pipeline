@@ -27,7 +27,7 @@ word in a cited note.
 
 - Python 3.12
 - `fc-match` (fontconfig) and the Carlito and Caladea fonts
-- LibreOffice Impress and `pdftoppm` (poppler-utils), for `make render` and `make test`
+- LibreOffice Impress and `pdftoppm` (poppler-utils), for `make render`, `make proof` and `make test`
 
 On Debian or Ubuntu:
 
@@ -46,6 +46,7 @@ The Makefile runs everything through `.venv/bin/python`.
 make sample-full   # the finished sample deck above: dist/sample-full/sample-full.pptx
 make sample        # render the committed sample spec to dist/sample.pptx, then validate it
 make render        # make sample, then render each slide of dist/sample.pptx to a PNG
+make proof         # the fit proof on both sample decks; fails on text that spills or overlaps
 make test          # unit tests; needs .venv and soffice, or some tests skip
 ```
 
@@ -119,7 +120,8 @@ Save the reply as `dist/slides.json`, then file it and build:
 make sample-full SAMPLE_ROOT="$SLIDE_CONTENT_ROOT"
 ```
 
-The deck is `dist/sample-full/sample-full.pptx`. A slide with no filed JSON is drawn as a `todo`
+The deck is `dist/sample-full/sample-full.pptx`. `make proof SAMPLE_ROOT="$SLIDE_CONTENT_ROOT"` checks
+that its text fits. A slide with no filed JSON is drawn as a `todo`
 placeholder. If you freeze a new outline, delete `content/deck/slides/` in your root first: old slides
 do not match it.
 
@@ -140,7 +142,7 @@ reply. Then run `make sample-full` again. `outline.py freeze` refuses an outline
 - The audit checks numbers, dates, quotes and banned words. A false claim without any of them is not
   caught: "double the harvest" passes.
 - Set up and run on Debian or Ubuntu only. It needs the Carlito and Caladea fonts, and
-  `make render` and `make test` need LibreOffice.
+  `make render`, `make proof` and `make test` need LibreOffice.
 
 ## License
 

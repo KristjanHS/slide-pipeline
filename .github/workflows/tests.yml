@@ -18,9 +18,9 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q fontconfig fonts-crosextra-carlito fonts-crosextra-caladea libreoffice-impress poppler-utils
       - name: Create .venv
         run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
-      - name: make sample sample-full test
+      - name: make sample sample-full proof test
         shell: bash
-        run: make sample sample-full test 2>&1 | tee test.log
+        run: make sample sample-full proof test 2>&1 | tee test.log
       # A skipped test is a false green: fail on unittest's `skipped=N` summary.
       - name: No skipped tests
         shell: bash
