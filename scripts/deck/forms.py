@@ -194,6 +194,19 @@ REQUIRES: dict[str, dict[str, int | None]] = {
 }
 assert set(REQUIRES) == set(DRAWABLE), "REQUIRES and DRAWABLE disagree"
 
+# The most items each list key draws readable; a key absent here has no cap.
+MAX_ITEMS: dict[str, dict[str, int]] = {
+    "big_stat": {"context": 3},
+    "callout": {"supports": 2},
+    "ranked_bars": {"rows": 5},
+    "steps_rail": {"steps": 6},
+    "hierarchical_layers": {"layers": 8},
+    "self_locate_ladder": {"rungs": 6},
+    "tree_branching": {"branches": 6},
+    "budget_gauge": {"reads": 3},
+}
+BRANCH_CHILDREN_MAX = 8  # per tree_branching branch
+
 
 # What each drawer ALSO reads, with `.get`, and draws only when the atom supplies it. REQUIRES
 # is what a drawer indexes positionally (a crash if absent); these keys never crash if missing,
@@ -298,30 +311,23 @@ def params_problems(form: str, params: dict, check_unread: bool = True) -> list[
     # branches). No text-fit check catches either; the caps are the largest count each
     # drawer still renders readable, verified by rendering. The fix is to split the atom,
     # never to shrink the type: the back row of the room is the constraint.
-    for f, key, cap in (
-        ("big_stat", "context", 3),
-        ("callout", "supports", 2),
-        ("ranked_bars", "rows", 5),
-        ("steps_rail", "steps", 6),
-        ("hierarchical_layers", "layers", 8),
-        ("self_locate_ladder", "rungs", 6),
-        ("tree_branching", "branches", 6),
-        ("budget_gauge", "reads", 3),
-    ):
-        if form == f and isinstance(params.get(key), list) and len(params[key]) > cap:
-            out.append(f"param {key!r} has {len(params[key])}; {f} draws at most {cap}")
+    for key, cap in MAX_ITEMS.get(form, {}).items():
+        if isinstance(params.get(key), list) and len(params[key]) > cap:
+            out.append(
+                f"param {key!r} has {len(params[key])}; {form} draws at most {cap}"
+            )
     # tree_branching also stacks each branch's grandchildren down a column; past 8 the
     # column runs off the slide bottom (a per-branch bound the flat count above cannot see).
     if form == "tree_branching" and isinstance(params.get("branches"), list):
         deep = [
             i
             for i, br in enumerate(params["branches"])
-            if isinstance(br, list) and len(br) - 1 > 8
+            if isinstance(br, list) and len(br) - 1 > BRANCH_CHILDREN_MAX
         ]
         if deep:
             out.append(
-                f"param 'branches' branches {deep} carry >8 grandchildren; "
-                "tree_branching draws at most 8 per branch"
+                f"param 'branches' branches {deep} carry >{BRANCH_CHILDREN_MAX} grandchildren; "
+                f"tree_branching draws at most {BRANCH_CHILDREN_MAX} per branch"
             )
     if form == "ranked_bars" and isinstance(params.get("rows"), list):
         bad = [i for i, x in enumerate(params["rows"]) if len(x) != 2]

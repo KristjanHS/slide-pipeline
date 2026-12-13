@@ -6,8 +6,8 @@ A deck rendered with it: [Agents do the typing; I decide how it is checked](http
 ![Contact sheet of the sample deck: 23 slides, drawn by make sample-full](docs/sample-deck.png)
 
 For developers who write talks from their own notes and let a model draft the slides. The build
-refuses a slide with a number that is not in the sections it cites, and a quote that is not word for
-word in a cited note.
+refuses a slide with a number that is not in the sections it cites, and a quote slide whose text is
+not word for word in a cited note. [Limitations](#limitations) lists what it does not check.
 
 ## How it works
 
@@ -55,33 +55,49 @@ synthetic content root with its slides already filed. It calls no model.
 
 ## Build your own deck
 
-Run everything from the repo directory. The steps share one shell variable, the new content root.
+Run everything from the repo directory. The steps share one shell variable, the new content root. Run
+the `export` line again in every new terminal: without it the scripts read and write in the current
+directory.
 
 ### 1. Copy the sample and write your content
+
+The new folder must not exist yet.
 
 ```sh
 export SLIDE_CONTENT_ROOT="$HOME/my-deck"
 cp -r examples/sample-deck "$SLIDE_CONTENT_ROOT"
-rm -r "$SLIDE_CONTENT_ROOT"/content/deck/{slides,authored,outline.json,outline.context.json}
-rm -r "$SLIDE_CONTENT_ROOT"/content/{journey,sidecars,topics,measurements}
+rm -r "$SLIDE_CONTENT_ROOT/content/deck/slides" "$SLIDE_CONTENT_ROOT/content/deck/authored"
+rm "$SLIDE_CONTENT_ROOT/content/deck/outline.json" "$SLIDE_CONTENT_ROOT/content/deck/outline.context.json"
+rm "$SLIDE_CONTENT_ROOT/spec.json"
+rm -r "$SLIDE_CONTENT_ROOT/content/journey" "$SLIDE_CONTENT_ROOT/content/sidecars"
+rm -r "$SLIDE_CONTENT_ROOT/content/topics" "$SLIDE_CONTENT_ROOT/content/measurements"
 ```
 
-The last line removes optional source folders. These files are required; replace the gardening text in
-each:
+The last two lines remove optional source folders. These files are required; replace the gardening
+text in each:
 
 | File | What to put in it |
 | --- | --- |
-| `content/atoms/<name>.md` | one note per file, with the sample's frontmatter keys. `slot` is a slot id from `deck.json`, `rung` a rung from `rungs.json`, `audience` contains the policy's `AUDIENCE`. `## Evidence` holds one `>` paragraph: the only text a quote slide can quote |
-| `content/deck.json` | the talk's title, date, room and thesis, then its `slots` (sections) in order |
-| `content/rungs.json` | the progress steps of the talk; a slot may name one as its `rung` |
+| `content/atoms/<name>.md` | one note per file; delete the sample's notes. Write your own `title`, `question`, `notes` and text. `slot` is a slot id from `deck.json`, `audience` contains the policy's `AUDIENCE`. `rung` is a free label and is not checked. `level` and `evidence` must be there but can stay as in the sample; `order` and `quote_from` are optional. `## Evidence` holds one `>` paragraph: the only text a quote slide can quote |
+| `content/deck.json` | the talk's title, date, room and thesis, then its `slots` (sections) in order. A slot needs `id`, `title` and `claim`. A slot with a `rung` needs one from `rungs.json` and also a `step`, and the rungs must not go down from slot to slot. `pin`, `chip` and `sections` are optional. You can drop the `qa` and `reserve` slots |
+| `content/rungs.json` | the progress steps of the talk. Replace every row and keep all its keys |
 | `docs/vision.md` | the storyline: one paragraph starting `**The through-line` |
-| `content/deck/narrative/brief-v1.json` | audience, big idea and `key_lines`, the claims the slides serve. `evidence`, `failure_ref` and `counter_evidence` hold ids from `index.json`; `failure_ref` may be null |
-| `content/deck/narrative/index.json` | one row per claim or question, with a `ref` to its source such as `atom:<name>` |
-| `content/deck/media.json` | one picture slide, always drawn. Set `slot` and `cites`, remove `after`. The picture goes to `dist/sample-full/media/<path>` and must be wide, about 5:1 |
-| `content/deck-policy.json` | set `AUDIENCE`, `BANNED` (refused words) and `OUTLINE_EXAMPLE` (shown to the model). Set `CHART_ATOMS` to `{}`. Leave the rest |
+| `content/deck/narrative/brief-v1.json` | keep `version`. Write `key_lines`, the claims the slides serve: each has a `message`, an `audience_move` and an `evidence` list of ids from `index.json`. Add `audience` and `big_idea` to guide the model. Delete every other field you do not rewrite: none is required, and the model reads them all |
+| `content/deck/narrative/index.json` | one row per claim or question, with a `ref` to its source such as `atom:<name>`. Replace every row: the sample's `topic:` and `chapter:` rows break the pack once those folders are gone |
+| `content/deck/media.json` | one picture slide. Set `path` to your own file name, not `watering-can.gif`: every build draws that file again. Set `slot`, `cites`, `title`, `description` and `notes`, and remove `after`. The slide is left out if its slot has no outline slide |
+| `content/deck-policy.json` | set `AUDIENCE`, `BANNED` (refused words) and `OUTLINE_EXAMPLE` (shown to the model). Set `CHART_ATOMS` to `{}`. Leave the rest: the other garden values serve charts, dated timelines, date ranges and `src:` cites, which these steps do not use |
 | `content/prompts/deck-visuals.md` | keep as it is |
 
-### 2. Write the pack
+### 2. Add the picture
+
+Use a wide picture, about 5:1. Its name here must be the `path` in `media.json`:
+
+```sh
+mkdir -p dist/sample-full/media
+cp "$HOME/my-picture.png" dist/sample-full/media/
+```
+
+### 3. Write the pack
 
 ```sh
 make pack SAMPLE_ROOT="$SLIDE_CONTENT_ROOT"
@@ -90,7 +106,7 @@ make pack SAMPLE_ROOT="$SLIDE_CONTENT_ROOT"
 This writes `dist/sample-full/deck2.md`. Output always lands in `dist/sample-full/`, whichever root you
 build.
 
-### 3. Pass 1: the outline
+### 4. Pass 1: the outline
 
 Give the model `dist/sample-full/deck2.md` and your files in `content/atoms/`, with this prompt:
 
@@ -103,7 +119,10 @@ Save the reply as `dist/outline.json`, then file it:
 .venv/bin/python scripts/deck2/outline.py freeze dist/outline.json --context dist/sample-full/deck2.context.json
 ```
 
-### 4. Pass 2: the slides
+`freeze` checks the structure, the ids and the cites. It does not check numbers. If it prints problems,
+fix `dist/outline.json` and run it again.
+
+### 5. Pass 2: the slides
 
 Give the model the same files plus the frozen `content/deck/outline.json` of your root and
 `examples/forms-smoke.json` (one filled example per visual form), with this prompt:
@@ -127,20 +146,36 @@ do not match it.
 
 ### When a slide is refused
 
-The build stops and names the slide, the problem and the text:
+For a number, date, quote or banned word, the build stops and names the slide, the problem and the
+text:
 
 ```
 bed-2-01 · number three not in its cited sections: Push a finger three knuckles deep before watering.
 ```
 
-Edit that slide's file in `content/deck/slides/`, or send the line back to the model and file its new
-reply. Then run `make sample-full` again. `outline.py freeze` refuses an outline the same way.
+- If the text is the slide's title, fix it in `content/deck/outline.json` in your root.
+- If the slide is the picture slide, fix `content/deck/media.json`.
+- Otherwise fix `content/deck/slides/<id>.json`, or send the line back to the model and file its new
+  reply.
+
+Then build again:
+
+```sh
+make sample-full SAMPLE_ROOT="$SLIDE_CONTENT_ROOT"
+```
+
+Some malformed entries, for example one with a missing field, end in a Python traceback that does not
+name the slide. Compare the new entries with "Slide entry per kind" in `dist/sample-full/deck2.md`.
 
 ## Limitations
 
 - No model call is included. You give the pack to a model by hand and file both replies.
-- The audit checks numbers, dates, quotes and banned words. A false claim without any of them is not
-  caught: "double the harvest" passes.
+- The audit checks the text and notes of each slide for numbers, dates, month names and banned words,
+  and the text of each quote slide. A false claim without any of them is not caught: "double the
+  harvest" passes. So does a wrong quote on any other kind of slide.
+- Divider lines and summary rows are not checked at all.
+- Some number words are not recognised: "one", "thirteen" to "nineteen", "million" and "percent". The
+  month "May" and the digits 0 and 1 are not checked either.
 - Set up and run on Debian or Ubuntu only. It needs the Carlito and Caladea fonts, and
   `make render`, `make proof` and `make test` need LibreOffice.
 

@@ -48,7 +48,7 @@
       "section": null,
       "kind": "visual",
       "title": "How a date goes missing",
-      "claim": "nobody wrote the date down, so memory filled the gap",
+      "claim": "the packet had no date, so memory filled the gap",
       "key_line": 0,
       "cites": [
         "chapter:01-first-season#What went wrong",
@@ -74,7 +74,7 @@
       "section": null,
       "kind": "statement",
       "title": "What the missing date cost",
-      "claim": "without a date nobody could say when the beans went in",
+      "claim": "without a date at hand the argument went on until the page was found",
       "key_line": 2,
       "cites": [
         "index:fail-01-first-season",

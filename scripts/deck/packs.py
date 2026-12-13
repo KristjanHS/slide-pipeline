@@ -586,12 +586,25 @@ def lessons_block(text: str) -> str:
     )
 
 
+def item_limits(form: str, key: str) -> str:
+    """` (min-max)` for a list key, ` (min+)` when uncapped, "" for a scalar."""
+    if (low := forms.REQUIRES[form][key]) is None:
+        return ""
+    top = forms.MAX_ITEMS.get(form, {}).get(key)
+    deep = (
+        f", ≤ {forms.BRANCH_CHILDREN_MAX} children each"
+        if form == "tree_branching"
+        else ""
+    )
+    return f" ({low}-{top}{deep})" if top else f" ({low}+)"
+
+
 def form_params_line(form: str) -> str:
     """One form's param keys as the pack prints them -- read off forms.REQUIRES and
     forms.OPTIONAL, never hand-typed. Required keys first, then the optional keys the drawer
     reads with `.get` and draws only when supplied, so a form with `.get` keys is no longer
     under-described in the pack."""
-    req = ", ".join(f"`{k}`" for k in forms.REQUIRES[form])
+    req = ", ".join(f"`{k}`{item_limits(form, k)}" for k in forms.REQUIRES[form])
     opt = [f"`{k}`" for k in forms.OPTIONAL[form]]
     line = f"- `{form}`: {req}"
     if opt:
@@ -603,7 +616,7 @@ def render_form_params() -> list[str]:
     parts = [
         "### Form params",
         "",
-        "The `params` keys each drawable form consumes:",
+        "The `params` keys each drawable form consumes, a list key with its item count:",
         "",
     ]
     parts += [form_params_line(f) for f in forms.DRAWABLE]

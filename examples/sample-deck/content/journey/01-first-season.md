@@ -6,7 +6,8 @@ title: The first season
 
 ## What went wrong
 
-The beans went in a week late because nobody wrote the sowing date down.
+The sowing date was not on the seed packet, and memory put the beans a week late.
+The argument lasted until the notebook page was found.
 
 ## What stuck
 

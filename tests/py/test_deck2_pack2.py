@@ -1,5 +1,5 @@
 """pack2.py builds deck2.md + deck2.context.json from an inline parsed corpus and the sample-root
-brief and index; the old fused pack stays byte-identical (test_old_pack_untouched)."""
+brief and index; the old fused pack carries none of the v2 text (test_old_pack_untouched)."""
 
 import contextlib
 import io
@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/deck"))
 sys.path.insert(0, str(ROOT / "scripts/deck2"))
 
+import canvas  # noqa: E402
 import content_root  # noqa: E402
+import forms  # noqa: E402
 import kinds  # noqa: E402
 import narrative  # noqa: E402
 import outline  # noqa: E402
@@ -312,14 +314,14 @@ class Pack2(unittest.TestCase):
     def contract_entries(self):
         """One entry per kind in the shape the contract documents, on one sample atom."""
         atom_id = "atom:watering--check-the-soil-first"
-        canvas = {
+        params = {
             "nodes": [
                 {"id": "a", "label": "Soil", "col": 0, "row": 0, "kind": "box"},
                 {"id": "b", "label": "Can", "col": 1, "row": 0, "kind": "box"},
             ],
             "edges": [{"from": "a", "to": "b"}],
         }
-        visual = {"form": "canvas", "params": canvas}
+        visual = {"form": "canvas", "params": params}
         body = ["The soil decides when to water."]
         text = "Soil still damp at the knuckle, skipped the watering."
         fields = {
@@ -346,16 +348,72 @@ class Pack2(unittest.TestCase):
         )
 
     def test_documented_entry_per_kind_passes_the_audit(self):
+        def mark(name, value):
+            return name + ("[]" if isinstance(value, list) else "")
+
+        def documented(name, value):
+            """A field as the contract spells it: `name`, `name[]` or `name {key, key[]}`."""
+            if not isinstance(value, dict):
+                return f"`{mark(name, value)}`"
+            return f"`{name} {{{', '.join(mark(k, v) for k, v in value.items())}}}`"
+
         entries = self.contract_entries()
         self.assertEqual(set(entries), set(outline.KINDS))
         contract = self.lines[self.ctx["contract_lines"][0] :]
         for kind, entry in entries.items():
             line = next(x for x in contract if x.startswith(f"- `{kind}`:"))
             for field in set(entry) - {"id", "kind", "cites", "notes"}:
-                self.assertRegex(line, rf"`{field}\b", kind)
+                want = documented(field, entry[field])
+                self.assertIn(want, line.partition(":")[2], kind)
             self.assertEqual(self.audit(entry), [], kind)
-        quote = next(x for x in contract if x.startswith("- `quote`:"))
-        self.assertIn("`quote {text, source}`", quote)
+        params = entries["visual"]["visual"]["params"]
+        self.assertEqual(canvas.params_problems(params), [])
+        line = next(x for x in contract if x.startswith("`visual.form =="))
+        node = f"`nodes: [{{{', '.join(params['nodes'][0])}}}]`"
+        where = "`visual.params` holds both lists, never `visual` itself: "
+        self.assertIn(where + node, line)
+        self.assertIn(f"`edges: [{{{', '.join(params['edges'][0])}, ", line)
+
+    def test_contract_states_the_rules_the_audit_enforces(self):
+        contract = self.lines[self.ctx["contract_lines"][0] :]
+        rule = (
+            ": every number, date and month name, digits or words, occurs in a section"
+            " the slide cites; never use "
+            + ", ".join(f"`{w}`" for w in content_root.policy("BANNED"))
+        )
+        for start, want in (
+            ("Top level:", "`dividers` has exactly one line per slot"),
+            ("`kind` is one of", '`{"slides": [{"id", "kind", "cites", "notes", '),
+            ("- `title` is final", rule),
+            ("- in all text of a slide", rule),
+        ):
+            line = next((x for x in contract if x.startswith(start)), "")
+            self.assertIn(want, line, start)
+
+    def test_printed_form_limits_are_the_enforced_ones(self):
+        limit = re.compile(
+            r"`(\w+)` \((\d+)(?:-(\d+)(?:, ≤ (\d+) children each)?|\+)\)"
+        )
+
+        def refused(form, key, items):
+            bad = forms.params_problems(form, {key: items}, check_unread=False)
+            return [p for p in bad if re.search(rf"'{key}'.* (needs|draws|carry >)", p)]
+
+        for form, requires in forms.REQUIRES.items():
+            line = next(x for x in self.lines if x.startswith(f"- `{form}`: "))
+            found = limit.findall(line)
+            listed = {k for k, low in requires.items() if low is not None}
+            self.assertEqual({k for k, *_ in found}, listed, form)
+            for key, low, top, deep in found:
+                pair = ["x", "1"]
+                self.assertTrue(refused(form, key, [pair] * (int(low) - 1)), line)
+                self.assertEqual(refused(form, key, [pair] * int(top or 99)), [], line)
+                if top:
+                    self.assertTrue(refused(form, key, [pair] * (int(top) + 1)), line)
+                if deep:
+                    branch = ["x"] * (int(deep) + 1)
+                    self.assertEqual(refused(form, key, [branch]), [], line)
+                    self.assertTrue(refused(form, key, [[*branch, "x"]]), line)
 
     def test_top_level_quote_text_is_refused(self):
         entry = self.contract_entries()["quote"]

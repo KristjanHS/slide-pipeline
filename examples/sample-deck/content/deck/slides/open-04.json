@@ -1,5 +1,5 @@
 {
-  "caption": "The beans looked a week late because nobody wrote the sowing date down.",
+  "caption": "The packet had no date, so memory filled the gap until the page was found.",
   "cites": [
     "chapter:01-first-season#What went wrong",
     "brief:key_lines[0]"
@@ -7,7 +7,7 @@
   "id": "open-04",
   "kind": "visual",
   "notes": [
-    "Nothing was wrong with the beans. The record was missing."
+    "The date was not on the seed packet. It was on a notebook page."
   ],
   "visual": {
     "form": "steps_rail",
@@ -17,7 +17,7 @@
       "outcome_label": "result",
       "steps": [
         "the beans go in",
-        "nobody writes it down",
+        "the packet gets no date",
         "memory fills the gap"
       ]
     }

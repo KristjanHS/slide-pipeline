@@ -39,6 +39,7 @@ ATOMS_HEADING = "## Atoms — pool material, never a slide each"
 FORM_PARAMS_HEADING = "### Form params"  # closes the last atom's span, carries no id
 INDEX_HEADING = "## Index — hints, follow the refs"
 ATOMS_DIR = content_root.ROOT / "content/atoms"
+PARA_SAFE = 160  # chars; two paragraphs of long words still render at this length
 
 PACK2_HEADER = """# Pack `deck2` — pass 1, the outline of the whole deck
 
@@ -234,6 +235,11 @@ def render_contract() -> list[str]:
         s["id"]: s for s in json.loads(packs.DECK.read_text(encoding="utf-8"))["slots"]
     }
     secs = outline.slot_sections()
+    rule = (
+        "every number, date and month name, digits or words, occurs in a section the slide"
+        " cites; never use "
+        + ", ".join(f"`{w}`" for w in content_root.policy("BANNED"))
+    )
     parts = [
         CONTRACT_HEADING,
         "",
@@ -259,6 +265,7 @@ def render_contract() -> list[str]:
         " (a slide spanning the slot).",
         "- `key_line` is the 0-based index into `key_lines` of the brief; every key line is served by ≥ 1 slide.",
         "- `title` and `claim` are non-empty; `cites` names ≥ 1 section id under §Section-id grammar.",
+        f"- `title` is final here and audited in pass 2: {rule}.",
         "",
         "### Slots",
         "",
@@ -296,23 +303,23 @@ def render_contract() -> list[str]:
         " `id` and `kind` unchanged, the title taken from the outline. Fields per kind:",
         "",
         f"- `statement`: `label`, {kinds.LABEL_WORDS[0]}-{kinds.LABEL_WORDS[1]} words naming the topic, drawn as the title,"
-        f" + `text`, the lead: one or {kinds.STATEMENT_PARAS} paragraphs (a blank line between), each ≤ {kinds.STATEMENT_PARA_MAX} characters;"
+        f" + `text`, the lead: one or {kinds.STATEMENT_PARAS} paragraphs (a blank line between), each ≤ {kinds.STATEMENT_PARA_MAX} characters,"
+        f" or ≤ {PARA_SAFE} when there are two; beside `bullets` or a `closing`, one paragraph of ≤ {PARA_SAFE};"
         f" a point that runs longer becomes optional `bullets[]` (non-empty strings, each ≤ {kinds.STATEMENT_PARA_MAX} characters)"
         f" drawn as a list under the lead, then an optional `closing` line (≤ {kinds.STATEMENT_PARA_MAX} characters)",
         f"- `text_visual`: `body[]` ≤ {kinds.BODY_MAX} lines, each a full sentence, + `visual {{form, params}}`",
         "- `quote`: `quote {text, source}`, `text` copied word for word from the `## Evidence` block of an atom"
         " the slide cites (the `>` line under that atom above); so a quote slide cites an `atom:<stem>`,"
-        " already in the outline",
+        " already in the outline; it draws no title",
         "- `visual`: `visual {form, params}` + `caption`",
         f"- `compare`: `left {{head, rows[]}}` + `right {{head, rows[]}}`, ≤ {kinds.ROWS_MAX} rows per column",
         "- every kind: `notes[]` ≥ 1 and `cites[]` equal to or extending the outline entry's",
-        "- every number, date and month name in a slide's text, title and notes included, digits or words,"
-        " occurs in a section the slide cites; never use"
-        f" {', '.join(f'`{w}`' for w in content_root.policy('BANNED'))}",
+        f"- in all text of a slide, title and notes included: {rule}",
+        "- a `timeline` visual takes `axis`, `early` and `later`, optionally `before`; never return `spans`",
         "",
         "### Canvas",
         "",
-        f'`visual.form == "canvas"`: `visual.params` holds both lists, never `visual` itself: `nodes: [{{id, label, col, row, kind}}]`, ≤ {canvas.NODES_MAX} nodes,'
+        f'`visual.form == "canvas"`: `visual.params` holds both lists, never `visual` itself: `nodes: [{{id, label, col, row, kind}}]`, ≤ {canvas.NODES_MAX} nodes, at most one per cell, `id` letters only and no number word,'
         f" `col` 0–{canvas.COLS - 1}, `row` 0–{canvas.ROWS - 1}, `kind` one of"
         f" {', '.join(f'`{k}`' for k in canvas.NODE_KINDS)}; `edges: [{{from, to, label?, dashed?}}]`"
         " between named nodes, no self-edge.",
