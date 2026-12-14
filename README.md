@@ -12,16 +12,17 @@ not word for word in a cited note. [Limitations](#limitations) lists what it doe
 ## How it works
 
 1. A **content root** holds the source material: atoms (short Markdown notes with frontmatter),
-   a slot order, a narrative brief and a policy file.
+   the order of the talk's sections (slots), a narrative brief and a policy file.
 2. The engine bundles and parses it, then writes a **pack**: one Markdown file for a model. The model
    call is not part of this repo; you give the pack to a model of your choice, twice: once for the
    outline, once for the slides.
 3. The answers are filed back as an outline and **slide JSON**. The engine audits each slide against
    the sections it cites and assembles a deck spec.
-4. The spec renders to a `.pptx` with a **receipt** (the form drawn on each slide), which is
-   reconciled against the spec. The file is then checked against vendored OOXML **XSD** schemas,
-   and a **fit proof** measures the drawn geometry (text sized to its box, shapes inside the
-   slide) instead of relying on someone eyeballing a render.
+4. The spec renders to a `.pptx` and a **receipt**, which records the form drawn on each slide. The
+   engine compares the receipt with the spec and checks the file against the Office file-format
+   (OOXML) schemas included in this repo. A separate step, `make proof`, runs the **fit proof**: it
+   measures whether text fits its box and shapes stay inside the slide, so nobody has to judge that
+   by eye.
 
 ## Prerequisites
 
@@ -174,11 +175,10 @@ name the slide. Compare the new entries with "Slide entry per kind" in `dist/sam
   and the text of each quote slide. A false claim without any of them is not caught: "double the
   harvest" passes. So does a wrong quote on any other kind of slide.
 - Divider lines and summary rows are not checked at all.
-- Some number words are not recognised: "one", "thirteen" to "nineteen", "million" and "percent". The
-  month "May" and the digits 0 and 1 are not checked either.
-- Set up and run on Debian or Ubuntu only. It needs the Carlito and Caladea fonts, and
-  `make render`, `make proof` and `make test` need LibreOffice.
+- Some number words are not recognised, for example "one", "twice", "thirteen" to "nineteen",
+  "million", "billion" and "percent". The month "May" and the digits 0 and 1 are not checked either.
+- It has been set up and run on Debian or Ubuntu only.
 
 ## License
 
-MIT, see `LICENSE`.
+MIT, see [LICENSE](LICENSE).
