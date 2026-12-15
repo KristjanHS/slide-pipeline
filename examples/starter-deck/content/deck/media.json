@@ -1,0 +1,11 @@
+{
+  "cites": ["atom:first-finding"],
+  "description": ["What the picture shows."],
+  "id": "part-1-media",
+  "kind": "media",
+  "notes": ["A speaker note for the picture."],
+  "path": "my-picture.png",
+  "slot": "part-1",
+  "still": 0,
+  "title": "The picture's title"
+}

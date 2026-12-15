@@ -1,0 +1,31 @@
+{
+  "RATIO_TARGET": 75,
+  "KEEP_ATOMS": 6,
+  "SLOT_FLOOR": 3,
+  "BEATS": ["setback", "habit", "fix", "turn", "step"],
+  "PACK_CAP_BYTES": 200000,
+  "PACK2_CAP_TOKENS": 200000,
+  "MILLI_B_PER_TOK": 3000,
+  "DATE_SPAN_IDS": [],
+  "TIMELINE_STORE": "seasons.json",
+  "SERIES_KEY": "wateringSchedule",
+  "AUDIENCE": "team",
+  "OUTLINE_EXAMPLE": {
+    "id": "part-1-01",
+    "slot": "part-1",
+    "section": null,
+    "kind": "statement",
+    "title": "The first finding",
+    "claim": "what the first finding shows",
+    "key_line": 0,
+    "cites": ["atom:first-finding", "brief:key_lines[0]"]
+  },
+  "SRC_ROOTS": ["sources/notebook"],
+  "CLONES_DIR": "~/src",
+  "MACHINE_NOTE": "^(sample-machine:)",
+  "VISION": "docs/vision.md",
+  "STORYLINE_LEADS": ["**The through-line"],
+  "LESSON_HEADINGS": ["## What went wrong", "## What stuck"],
+  "CHART_ATOMS": {},
+  "BANNED": ["miracle", "game-changer"]
+}

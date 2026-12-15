@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "audience": {
+    "who": "who is in the room",
+    "now": "what they believe now",
+    "after": "what they believe after the talk"
+  },
+  "big_idea": "The one sentence the talk argues.",
+  "key_lines": [
+    {
+      "message": "The claim the first slides serve.",
+      "evidence": ["first-finding-claim"],
+      "audience_move": "what they believed -> what they believe now"
+    }
+  ]
+}

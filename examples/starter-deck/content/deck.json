@@ -1,0 +1,23 @@
+{
+  "talk": {
+    "title": "Your talk title",
+    "date": "Talk date",
+    "room": "Room or event",
+    "thesis": "The one sentence the talk argues."
+  },
+  "slots": [
+    {
+      "id": "open",
+      "pin": "first",
+      "title": "Opening",
+      "claim": "Why the talk matters to this audience."
+    },
+    {
+      "id": "part-1",
+      "title": "The first part",
+      "rung": "start",
+      "step": "first step",
+      "claim": "What the first part shows."
+    }
+  ]
+}

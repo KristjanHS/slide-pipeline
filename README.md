@@ -2,12 +2,22 @@
 
 Builds PowerPoint decks from a directory of Markdown and JSON content.
 A deck rendered with it: [Agents do the typing; I decide how it is checked](https://github.com/KristjanHS/talks/tree/main/agentic-delivery-meetup).
-
-![Contact sheet of the sample deck: 23 slides, drawn by make sample-full](docs/sample-deck.png)
+Status: written by one person, no releases or version tags. That talk is the one published deck
+built with it.
 
 For developers who write talks from their own notes and let a model draft the slides. The build
 refuses a slide with a number that is not in the sections it cites, and a quote slide whose text is
-not word for word in a cited note. [Limitations](#limitations) lists what it does not check.
+not word for word in a cited note. It stops with one line that names the slide, the problem and the
+text. Here the slide says "three knuckles" and the note it cites says "two":
+
+```
+bed-2-01 · number three not in its cited sections: Push a finger three knuckles deep before watering.
+```
+
+[When a slide is refused](#when-a-slide-is-refused) says where to fix it. [Limitations](#limitations)
+lists what the build does not check.
+
+![Six of the 23 slides of the sample deck, drawn by make sample-full](docs/sample-deck.png)
 
 ## How it works
 
@@ -54,44 +64,50 @@ make test          # unit tests; needs .venv and soffice, or some tests skip
 `make sample-full` runs bundle, parse, pack, audit and render on `examples/sample-deck/`, a small
 synthetic content root with its slides already filed. It calls no model.
 
+CI ([`tests.yml`](.github/workflows/tests.yml)) runs `make sample sample-full proof test` on each push
+to `main` and each pull request. The job fails if any of them fails or if any test is skipped.
+
 ## Build your own deck
 
 Run everything from the repo directory. The steps share one shell variable, the new content root. Run
 the `export` line again in every new terminal: without it the scripts read and write in the current
 directory.
 
-### 1. Copy the sample and write your content
+### 1. Copy the starter and write your content
 
-The new folder must not exist yet.
+`examples/starter-deck/` is a blank content root: each required file with placeholder text, and no
+outline or slides yet. The new folder must not exist yet.
 
 ```sh
 export SLIDE_CONTENT_ROOT="$HOME/my-deck"
-cp -r examples/sample-deck "$SLIDE_CONTENT_ROOT"
-rm -r "$SLIDE_CONTENT_ROOT/content/deck/slides" "$SLIDE_CONTENT_ROOT/content/deck/authored"
-rm "$SLIDE_CONTENT_ROOT/content/deck/outline.json" "$SLIDE_CONTENT_ROOT/content/deck/outline.context.json"
-rm "$SLIDE_CONTENT_ROOT/spec.json"
-rm -r "$SLIDE_CONTENT_ROOT/content/journey" "$SLIDE_CONTENT_ROOT/content/sidecars"
-rm -r "$SLIDE_CONTENT_ROOT/content/topics" "$SLIDE_CONTENT_ROOT/content/measurements"
+cp -r examples/starter-deck "$SLIDE_CONTENT_ROOT"
 ```
 
-The last two lines remove optional source folders. These files are required; replace the gardening
-text in each:
+The starter packs as copied; `make test` checks that. Replace the placeholder text in each file.
+`examples/sample-deck/` has the same files filled in for a gardening talk, plus optional ones.
 
 | File | What to put in it |
 | --- | --- |
-| `content/atoms/<name>.md` | one note per file; delete the sample's notes. Write your own `title`, `question`, `notes` and text. `slot` is a slot id from `deck.json`, `audience` contains the policy's `AUDIENCE`. `rung` is a free label and is not checked. `level` and `evidence` must be there but can stay as in the sample; `order` and `quote_from` are optional. `## Evidence` holds one `>` paragraph: the only text a quote slide can quote |
-| `content/deck.json` | the talk's title, date, room and thesis, then its `slots` (sections) in order. A slot needs `id`, `title` and `claim`. A slot with a `rung` needs one from `rungs.json` and also a `step`, and the rungs must not go down from slot to slot. `pin`, `chip` and `sections` are optional. You can drop the `qa` and `reserve` slots |
-| `content/rungs.json` | the progress steps of the talk. Replace every row and keep all its keys |
+| `content/atoms/<name>.md` | one note per file. Rename `first-finding.md` and add more |
+| an atom's frontmatter | your own `title`, `question` and `notes`. `slot` is a slot id from `deck.json`. `audience` contains the policy's `AUDIENCE` |
+| an atom's other keys | `rung` is a free label and is not checked. `level` and `evidence` must be there; leave them as they are. `order` and `quote_from` are optional |
+| an atom's `## Evidence` | one `>` paragraph: the only text a quote slide can quote |
+| `content/deck.json`, `talk` | the talk's title, date, room and thesis |
+| `content/deck.json`, `slots` | the sections of the talk, in order. A slot needs `id`, `title` and `claim`. `pin`, `chip` and `sections` are optional |
+| a slot with a `rung` | the rung must be one from `rungs.json`, and the slot also needs a `step`. Rungs must not go down from slot to slot |
+| `content/rungs.json` | the progress steps of the talk, one row each. Keep all the keys of a row |
 | `docs/vision.md` | the storyline: one paragraph starting `**The through-line` |
-| `content/deck/narrative/brief-v1.json` | keep `version`. Write `key_lines`, the claims the slides serve: each has a `message`, an `audience_move` and an `evidence` list of ids from `index.json`. Add `audience` and `big_idea` to guide the model. Delete every other field you do not rewrite: none is required, and the model reads them all |
-| `content/deck/narrative/index.json` | one row per claim or question, with a `ref` to its source such as `atom:<name>`. Replace every row: the sample's `topic:` and `chapter:` rows break the pack once those folders are gone |
-| `content/deck/media.json` | one picture slide. Set `path` to your own file name, not `watering-can.gif`: every build draws that file again. Set `slot`, `cites`, `title`, `description` and `notes`, and remove `after`. The slide is left out if its slot has no outline slide |
-| `content/deck-policy.json` | set `AUDIENCE`, `BANNED` (refused words) and `OUTLINE_EXAMPLE` (shown to the model). Set `CHART_ATOMS` to `{}`. Leave the rest: the other garden values serve charts, dated timelines, date ranges and `src:` cites, which these steps do not use |
+| `content/deck/narrative/brief-v1.json`, `key_lines` | the claims the slides serve. Each has a `message`, an `audience_move` and an `evidence` list of ids from `index.json` |
+| `content/deck/narrative/brief-v1.json`, other fields | keep `version`. `audience` and `big_idea` guide the model. The sample's brief shows more fields; none is required, and the model reads them all |
+| `content/deck/narrative/index.json` | one row per claim or question, with a `ref` to its source such as `atom:<name>` |
+| `content/deck/media.json` | one picture slide. `path` is your picture's file name (step 2). Set `slot`, `cites`, `title`, `description` and `notes`. The slide is left out if its slot has no outline slide |
+| `content/deck-policy.json` | set `AUDIENCE`, `BANNED` (refused words, at least one) and `OUTLINE_EXAMPLE` (shown to the model). Leave the rest: those values serve charts, dated timelines and `src:` cites, which these steps do not use |
 | `content/prompts/deck-visuals.md` | keep as it is |
 
 ### 2. Add the picture
 
-Use a wide picture, about 5:1. Its name here must be the `path` in `media.json`:
+Use a wide picture, about 5:1. Its name here must be the `path` in `media.json` (`my-picture.png`
+in the starter):
 
 ```sh
 mkdir -p dist/sample-full/media
